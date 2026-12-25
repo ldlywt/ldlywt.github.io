@@ -98,24 +98,24 @@ a { color: inherit; text-decoration: none; }
   background-size: 44px 44px; mask-image: linear-gradient(180deg, #000, transparent 78%);
   -webkit-mask-image: linear-gradient(180deg, #000, transparent 78%);
 }
-.hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+.hero-grid { position: relative; display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; text-align: center; }
 .hero h1 {
   font-size: clamp(38px, 6vw, 66px); line-height: 1.06; letter-spacing: -.045em;
-  margin: 22px 0 20px; font-weight: 800;
+  margin: 18px auto 18px; font-weight: 800;
 }
 .hero h1 .grad {
   background: linear-gradient(120deg, var(--accent-deep), var(--accent) 45%, var(--accent2));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.hero-lead { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 560px; margin: 0 0 30px; }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
-.hero-tags { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
+.hero-lead { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 680px; margin: 0 auto 28px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; justify-content: center; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--muted); justify-content: center; }
 .hero-tags span { display: inline-flex; align-items: center; gap: 6px; }
 .hero-tags b { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
-.hero-visual { display: flex; justify-content: center; position: relative; }
-.hero-visual::after {
-  content: ""; position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, rgba(37,99,235,.16), transparent 66%); filter: blur(26px); z-index: -1;
+.hero-visual { display: flex; justify-content: center; position: relative; width: 100%; max-width: 1280px; margin: 0 auto; }
+.hero-showcase {
+  width: 100%; height: auto; display: block; border-radius: 22px;
+  border: 1px solid var(--border); box-shadow: var(--shadow-lg);
 }
 .phone {
   width: 100%; max-width: 288px; padding: 9px; border-radius: 40px;
@@ -307,13 +307,13 @@ section.block { padding: 88px 0; }
       </div>
       <div data-page-node-id="RFQJtBv2Q7iOSaB2dHetLo" class="hero-tags">
         <span data-page-node-id="d5qiIJwh7B4CBbfwi88wuG"><b data-page-node-id="hWnY9tHa4sp6Md6H9CPOl6"></b><span data-i18n="tag1">本地优先，隐私可控</span></span>
-        <span data-page-node-id="nKfsKa35E0uYphAtnKGaN2"><b data-page-node-id="ReF50uUKZqszoYJf8LRQAe"></b><span data-i18n="tag2">Material 3 动态取色</span></span>
+        <span data-page-node-id="nKfsKa35E0uYphAtnKGaN2"><b data-page-node-id="ReF50uUKZqszoYJf8LRQAe"></b><span data-i18n="tag2">AI 智能仪表盘</span></span>
         <span data-page-node-id="avzho28nb8QFslDLZbDSna"><b data-page-node-id="4bZohjUpjxiU6l5bLOpQ4H"></b><span data-i18n="tag3">GPL v3.0 开源</span></span>
-        <span data-page-node-id="VDS84QfZugjSwrO1tmHVkY"><b data-page-node-id="gmQ29Ny3gCk29ZGt4F3BcW"></b><span data-i18n="tag4">最低 Android 8.0</span></span>
+        <span data-page-node-id="VDS84QfZugjSwrO1tmHVkY"><b data-page-node-id="gmQ29Ny3gCk29ZGt4F3BcW"></b><span data-i18n="tag4">WebDAV · S3 增量同步</span></span>
       </div>
     </div>
     <div data-page-node-id="JxGglQWaKWu4vfUYDqFdeB" class="hero-visual">
-      <div data-page-node-id="0uIyvGY2D1jF72bGohXpnm" class="phone"><img data-page-node-id="KbrNlS0GlydQb9pJXhsnP5" alt="IdeaMemo 笔记列表界面" height="2400" src="image/JdPbhRKHnwndFMBqCA5k3s.png" width="1080"></div>
+      <img class="hero-showcase" alt="IdeaMemo 全功能界面总览：侧边栏、图文卡片、AI 智能仪表盘、随机漫步、统计、设置与数据管理" height="940" src="image/hero-showcase.jpg" width="2520">
     </div>
   </div>
 </header>
@@ -322,7 +322,7 @@ section.block { padding: 88px 0; }
   <div data-page-node-id="EwhkdStpM871Tx3LHja89T" class="wrap stats-grid">
     <div data-page-node-id="G7J1LGfUYukuIrxS6s3XKe" class="stat"><div data-page-node-id="3lYRB56PArHAzhG36PEQhY" class="num" data-count="100" data-suffix="%">0%</div><div data-page-node-id="lqcUxp6moiHiaz2v31MYFS" class="label" data-i18n="stat1_label">数据默认留在本地</div></div>
     <div data-page-node-id="zD38lQzblxaR2TlHnArPJ5" class="stat"><div data-page-node-id="bpAgCylEGxzQJd9eC2nJoQ" class="num" data-count="3" data-suffix>0</div><div data-page-node-id="L6nvFpSSjeAFZ8hPBpQPKK" class="label" data-i18n="stat2_label">界面语言可选</div></div>
-    <div data-page-node-id="ByrFktaisayzrdd57MRUKf" class="stat"><div data-page-node-id="Qhi6UjOeBvEwYqyLODjd57" class="num" data-count="6" data-suffix=" 大" data-suffix-en="">0</div><div data-page-node-id="G1xVn5onIxcR0SfcDrxe2v" class="label" data-i18n="stat3_label">核心功能板块</div></div>
+    <div data-page-node-id="ByrFktaisayzrdd57MRUKf" class="stat"><div data-page-node-id="Qhi6UjOeBvEwYqyLODjd57" class="num" data-count="7" data-suffix=" 大" data-suffix-en="">0</div><div data-page-node-id="G1xVn5onIxcR0SfcDrxe2v" class="label" data-i18n="stat3_label">核心功能板块</div></div>
     <div data-page-node-id="peHBUCBt5o72JIAgRIJfFw" class="stat"><div data-page-node-id="spbsmQ2Cwt0FqbtRPBQGcP" class="num" data-count="8" data-suffix=".0+">0</div><div data-page-node-id="nWOT6dTrf8ywBJqDXjdTtE" class="label" data-i18n="stat4_label">Android 最低版本</div></div>
   </div>
 </div>
@@ -412,7 +412,7 @@ section.block { padding: 88px 0; }
       </ul>
     </div>
     <div data-page-node-id="GBNE70SgnJIzy7Ph8VVMcF" class="ai-visual reveal">
-      <div data-page-node-id="lf6PIh1mQw3nUwOZ3xkHNh" class="phone"><img data-page-node-id="87GWzXnndVq5ulmQojlXZt" alt="IdeaMemo AI 摘要界面" height="2400" src="image/VhwBp86nybxKBaRKyWTo7V.png" width="1080"></div>
+      <div data-page-node-id="lf6PIh1mQw3nUwOZ3xkHNh" class="phone"><img data-page-node-id="87GWzXnndVq5ulmQojlXZt" alt="IdeaMemo AI 智能仪表盘" height="2400" src="image/02_ai.jpg" width="1080"></div>
     </div>
   </div>
 </section>
@@ -424,13 +424,14 @@ section.block { padding: 88px 0; }
       <h2 data-page-node-id="jWzuD1VdHcHy2toBm0Oipx" data-i18n="gal_h2">一眼看见，用起来的样子</h2>
       <p data-page-node-id="72WtgVQW8TojRUyAyDZf3P" data-i18n="gal_p">从记录、整理到回顾，每个界面都为单手操作与快速记录而设计。</p>
     </div>
-    <div data-page-node-id="UhYzFq3xnacbSE5PZQVq4d" class="gallery-strip">
-      <div data-page-node-id="mLQ4odalWVACOfOzxjkLiH" class="shot"><div data-page-node-id="RPJ9KpN3mMquiULSAzx0Lk" class="frame"><img data-page-node-id="k0uBZVOrw91Bvh2lVSXhhK" alt="笔记列表" height="2400" src="image/JdPbhRKHnwndFMBqCA5k3s.png" width="1080"></div><div data-page-node-id="3Fc4rsU4rJPN4fML6L1XJR" class="cap" data-i18n="cap1">笔记列表</div></div>
-      <div data-page-node-id="6eXvphSgwYZDaHQRivoMU4" class="shot"><div data-page-node-id="WftR6qEzC4WhqljKl7d4Fp" class="frame"><img data-page-node-id="4hjAXeqvDgrFRRXvA2vpY2" alt="相册瀑布流" height="2400" src="image/yHONrszT6Ddlj6BmylrWSF.png" width="1080"></div><div data-page-node-id="x5HTJmcoB0AW39eboLRTVE" class="cap" data-i18n="cap2">相册瀑布流</div></div>
-      <div data-page-node-id="66vfAvkCOrHLVHIk2JNrfQ" class="shot"><div data-page-node-id="5dDDpFDXeQawhm0FmJw5vb" class="frame"><img data-page-node-id="vcc5NB9caI5RSh07q0hR63" alt="笔记详情与评论" height="2400" src="image/VYQ5A96gnLO9GD0S3czznn.png" width="1080"></div><div data-page-node-id="6BGE2GS9rEaEZU5E3gmjVf" class="cap" data-i18n="cap3">详情与评论</div></div>
-      <div data-page-node-id="POEPj03GrAbwMQ5VaORb2o" class="shot"><div data-page-node-id="Rd1UYJEuAG5ZnmNFVO2fYn" class="frame"><img data-page-node-id="ijrvl0rtkPtHk41fUHlYIX" alt="AI 摘要" height="2400" src="image/VhwBp86nybxKBaRKyWTo7V.png" width="1080"></div><div data-page-node-id="j3fejWkENajqjN7txDxbJq" class="cap" data-i18n="cap4">AI 摘要</div></div>
-      <div data-page-node-id="ZXPlVDdD6FVRMklwPKHd2w" class="shot"><div data-page-node-id="grQEwNsck1TZhduQpFC88A" class="frame"><img data-page-node-id="biQdOWAF4fyaGQCMLXCTDV" alt="侧边栏标签" height="2400" src="image/lz9UW6yKoYk1XswLA09scv.png" width="1080"></div><div data-page-node-id="AOOuz3oh7sR2W7c3WUwoGa" class="cap" data-i18n="cap5">侧边栏标签</div></div>
-      <div data-page-node-id="IvtLb0a7ZKfhRBSI5cXnW1" class="shot"><div data-page-node-id="FCAPZs2fGPBKXIWgOcsugN" class="frame"><img data-page-node-id="H8eOKHfOqD6OckabRPCZfj" alt="设置页面" height="2400" src="image/tuVUGtdCEGjNAggOqlptel.png" width="1080"></div><div data-page-node-id="QQ7sz3PXI0Bhc1FTZRiCYv" class="cap" data-i18n="cap6">设置页面</div></div>
+    <div class="gallery-strip">
+      <div data-page-node-id="mLQ4odalWVACOfOzxjkLiH" class="shot"><div class="frame"><img alt="笔记卡片" height="2400" src="image/03_notes.jpg" width="1080"></div><div class="cap" data-i18n="cap1">图文卡片 · Markdown</div></div>
+      <div data-page-node-id="6eXvphSgwYZDaHQRivoMU4" class="shot"><div class="frame"><img alt="AI 仪表盘" height="2400" src="image/02_ai.jpg" width="1080"></div><div class="cap" data-i18n="cap2">AI 智能仪表盘</div></div>
+      <div data-page-node-id="66vfAvkCOrHLVHIk2JNrfQ" class="shot"><div class="frame"><img alt="随机漫步" height="2400" src="image/04_stroll.jpg" width="1080"></div><div class="cap" data-i18n="cap3">随机漫步 · 回望</div></div>
+      <div data-page-node-id="POEPj03GrAbwMQ5VaORb2o" class="shot"><div class="frame"><img alt="数据统计" height="2400" src="image/07_stats.jpg" width="1080"></div><div class="cap" data-i18n="cap4">数据统计与趋势</div></div>
+      <div data-page-node-id="ZXPlVDdD6FVRMklwPKHd2w" class="shot"><div class="frame"><img alt="侧边栏" height="2400" src="image/05_drawer.jpg" width="1080"></div><div class="cap" data-i18n="cap5">热力图 · 标签总览</div></div>
+      <div data-page-node-id="IvtLb0a7ZKfhRBSI5cXnW1" class="shot"><div class="frame"><img alt="设置" height="2400" src="image/06_settings.jpg" width="1080"></div><div class="cap" data-i18n="cap6">外观与主题设置</div></div>
+      <div data-page-node-id="POEPj03GrAbwMQ5VaORb2p" class="shot"><div class="frame"><img alt="数据管理" height="2400" src="image/01_data.jpg" width="1080"></div><div class="cap" data-i18n="cap7">导入导出 · 云同步</div></div>
     </div>
     <p data-page-node-id="6JTiIrGS6LyfhlFbIqkqR2" class="gallery-hint" data-i18n="gal_hint">← 左右滑动查看更多 →</p>
   </div>
@@ -524,18 +525,18 @@ section.block { padding: 88px 0; }
       en: 'IdeaMemo — Capture ideas into cards. A privacy-first, lightweight card-based note app built with Jetpack Compose.'
     },
     nav_features: { zh: '功能', en: 'Features' },
-    nav_ai: { zh: 'AI 摘要', en: 'AI Summary' },
+    nav_ai: { zh: 'AI 仪表盘', en: 'AI Dashboard' },
     nav_gallery: { zh: '截图', en: 'Screenshots' },
     nav_download: { zh: '下载', en: 'Download' },
     nav_cta: { zh: '获取应用', en: 'Get the App' },
     hero_h1: { zh: '把灵感，<br>装进<span class="grad">卡片</span>里。', en: 'Capture ideas,<br>one <span class="grad">card</span> at a time.' },
-    hero_lead: { zh: '一款用 Jetpack Compose 打造的轻量级卡片笔记应用。以标签组织灵感，图文、语音、Markdown 自由记录 —— 数据默认只留在你自己的设备上。', en: 'A lightweight card-based note app built with Jetpack Compose. Organize ideas with tags and capture freely with text, images, voice and Markdown — your data stays on your device by default.' },
+    hero_lead: { zh: '用 Jetpack Compose 打造的轻量级卡片笔记应用。标签、Markdown 图文、AI 智能仪表盘与多端云同步，把碎片灵感整理成可回顾的知识库 —— 数据默认只留在你自己的设备上。', en: 'A lightweight card-based note app built with Jetpack Compose. Tags, Markdown image notes, an AI dashboard and optional cloud sync turn scattered thoughts into a reviewable knowledge base — your data stays on your device by default.' },
     hero_cta1: { zh: '免费下载', en: 'Free Download' },
     hero_cta2: { zh: '在 GitHub 查看', en: 'View on GitHub' },
     tag1: { zh: '本地优先，隐私可控', en: 'Local-first, private by design' },
-    tag2: { zh: 'Material 3 动态取色', en: 'Material 3 dynamic color' },
+    tag2: { zh: 'AI 智能仪表盘', en: 'AI smart dashboard' },
     tag3: { zh: 'GPL v3.0 开源', en: 'Open source, GPL v3.0' },
-    tag4: { zh: '最低 Android 8.0', en: 'Requires Android 8.0+' },
+    tag4: { zh: 'WebDAV · S3 增量同步', en: 'WebDAV · S3 incremental sync' },
     stat1_label: { zh: '数据默认留在本地', en: 'Data stays local by default' },
     stat2_label: { zh: '界面语言可选', en: 'Interface languages' },
     stat3_label: { zh: '核心功能板块', en: 'Core feature modules' },
@@ -547,7 +548,7 @@ section.block { padding: 88px 0; }
     cl2_b: { zh: '生物识别锁', en: 'Biometric lock' },
     cl2_s: { zh: '指纹或人脸一触即开，守住私人空间。', en: 'Fingerprint or face unlock keeps your private space safe.' },
     cl3_b: { zh: '同步由你决定', en: 'Sync on your terms' },
-    cl3_s: { zh: '想备份时，再连上你自己的 WebDAV 私有云。', en: 'Connect to your own WebDAV cloud only when you want to back up.' },
+    cl3_s: { zh: '按需连接自己的 WebDAV 私有云或 S3 对象存储，增量同步、云端恢复与自动备份都由你掌控。', en: 'Optionally connect your own WebDAV or S3-compatible storage: incremental sync, cloud restore and auto-backup, all on your terms.' },
     lf_h3: { zh: '把记录这件事，变简单。', en: 'Note-taking, made simple.' },
     lf_p: { zh: '没有账号，没有云端绑定，打开就能写。离线可用，速度自然流畅 —— 灵感来的时候，不该被任何加载动画打断。', en: 'No account, no cloud binding — open and write. Offline-ready and naturally fast. When inspiration strikes, nothing should interrupt you.' },
     pill_offline: { zh: '离线可用', en: 'Offline ready' },
@@ -555,45 +556,46 @@ section.block { padding: 88px 0; }
     pill_fast: { zh: '秒开秒记', en: 'Instant capture' },
     feat_h2: { zh: '记录，本该如此轻盈', en: 'Note-taking, as light as it should be' },
     feat_p: { zh: '从一段文字到一张图片、一条语音，所有灵感都能被妥帖安放，又以你习惯的方式被找回。', en: 'From a line of text to a photo or a voice memo, every idea finds its place — and comes back exactly the way you left it.' },
-    feat1_h3: { zh: '卡片笔记 · Markdown', en: 'Card notes · Markdown' },
-    feat1_p: { zh: '图文混排与可选标题，正文以 Markdown 渲染，让每一条笔记都清晰好看。', en: 'Mixed text and images with optional titles; bodies render in Markdown so every note looks clean.' },
-    feat2_h3: { zh: '语音笔记', en: 'Voice notes' },
-    feat2_p: { zh: '应用内直接录音，首页、日历、详情页随处显示，点按即可播放。', en: 'Record audio in-app; play it back with a tap from home, calendar or detail view.' },
-    feat3_h3: { zh: '标签与搜索', en: 'Tags & search' },
-    feat3_p: { zh: '以 #TAG 索引灵感，支持默认标签与拼音排序；全文搜索配历史胶囊，一搜即得。', en: 'Index ideas with #TAG, with default tags and pinyin sorting; full-text search with history chips finds anything fast.' },
-    feat4_h3: { zh: '相册瀑布流', en: 'Photo waterfall' },
-    feat4_p: { zh: '小红书风格集中浏览所有带图片的笔记，让回忆以画面先行。', en: 'Browse all notes with images in a social-feed style waterfall — memories lead with pictures.' },
-    wide_h3: { zh: '回顾、发现与随手记', en: 'Review, discover & quick capture' },
-    wide_p: { zh: '日历视图配合贡献热力图，记录节奏一目了然；随机漫步随时翻出一条旧笔记；统计分析汇总天数、字数与图片数；悬浮速记球悬浮在任意应用之上，点按即记，无需来回切换。', en: 'A calendar view with a contribution heatmap shows your rhythm at a glance; random walk resurfaces old notes; statistics summarize days, words and images; a floating memo bubble sits above any app for one-tap capture.' },
-    wide_r1: { zh: '日历 · 热力图 · 日期筛选', en: 'Calendar · Heatmap · Date filter' },
-    wide_r2: { zh: '随机漫步 · 统计分析', en: 'Random walk · Statistics' },
-    wide_r3: { zh: '悬浮速记球 · 跨应用速记', en: 'Floating bubble · Notes over any app' },
-    ai_h2: { zh: 'AI 摘要，<br>让笔记替你思考。', en: 'AI summaries,<br>let your notes think for you.' },
-    ai_p: { zh: '接入 DeepSeek，一键总结最近 7 天、1 个月、3 个月或半年的笔记，把零散的记录变成清晰的脉络与洞察。', en: 'Powered by DeepSeek: summarize the last 7 days, month, quarter or half year in one tap, turning scattered notes into clear threads and insights.' },
-    ai_pt1: { zh: '自定义提问：AI 只依据所选时间范围内的笔记作答，不编造内容。', en: 'Ask anything: the AI answers only from notes in the chosen time range — no fabrication.' },
-    ai_pt2: { zh: 'Key 只保存在本机、不写入备份，仅生成时才发送所选笔记。', en: 'Your key stays on-device and out of backups; only selected notes are sent when generating.' },
-    ai_pt3: { zh: '一键连通测试，随时确认 DeepSeek Key 是否可用。', en: 'One-tap connection test to check your DeepSeek key anytime.' },
+    feat1_h3: { zh: '卡片笔记 · Markdown 图片', en: 'Card notes · Markdown images' },
+    feat1_p: { zh: '短句随记、可选标题，正文支持 Markdown 与在线图片，图文混排清晰好看；#标签 直接写在正文里，分类零负担。', en: 'Quick lines with optional titles; Markdown and online images render inline, and #tags live right inside the text for effortless organization.' },
+    feat2_h3: { zh: '随机漫步 · 回望', en: 'Random walk & look-back' },
+    feat2_p: { zh: '随机漫步随手翻出一条旧笔记，像翻一本自己的摘录本；回望汇总本月篇数、记录天数与最常用标签，让坚持看得见。', en: 'Random walk resurfaces a forgotten note like flipping through a personal scrapbook; Look-back summarizes monthly counts, active days and top tags.' },
+    feat3_h3: { zh: '标签 · 热力图 · 侧边栏', en: 'Tags · Heatmap · Drawer' },
+    feat3_p: { zh: '侧边栏一目了然：年度贡献热力图、笔记 / 标签 / 日历 / 收藏 / 回收站 / 相册，以及带计数的常用标签胶囊。', en: 'One drawer for everything: a yearly contribution heatmap, notes / tags / calendar / favorites / recycle bin / gallery, plus tag chips with counts.' },
+    feat4_h3: { zh: '统计与趋势', en: 'Statistics & trends' },
+    feat4_p: { zh: '本月 / 本年 / 全部三档切换，新增笔记、活跃天数、周记录柱状图、近 6 周趋势曲线与标签分布 Top 5，记录节奏一目了然。', en: 'Switch between month, year and all time: new notes, active days, weekly bars, a 6-week trend line and top-5 tag distribution show your rhythm at a glance.' },
+    wide_h3: { zh: '主题外观与悬浮速记', en: 'Themes & floating capture' },
+    wide_p: { zh: '四套风格主题（默认、暗夜萤光、深海极光、柔雾晨光）搭配六种主题色与明暗模式；悬浮速记球悬浮在任意应用之上，点按即记，无需来回切换。', en: 'Four style themes (Default, Night Glow, Deep Aurora, Soft Dawn) with six accent colors and light/dark modes; a floating bubble sits above any app for one-tap capture.' },
+    wide_r1: { zh: '4 套风格主题 · 6 种主题色 · 跟随系统', en: '4 style themes · 6 accent colors · System mode' },
+    wide_r2: { zh: '悬浮速记球 · 跨应用速记', en: 'Floating bubble · Notes over any app' },
+    wide_r3: { zh: '生物识别锁 · 三语切换 · 字号可调', en: 'Biometric lock · 3 languages · Font sizing' },
+    ai_h2: { zh: 'AI 仪表盘，<br>让笔记替你思考。', en: 'AI dashboard,<br>let your notes think for you.' },
+    ai_p: { zh: '全新智能仪表盘把本周笔记、标签覆盖与待处理项置顶，给出 AI 洞察，并提供月度回顾、每周小结、待办梳理、标签清理等一键快捷生成；接入 DeepSeek，可按时间范围自由提问。', en: 'The new smart dashboard puts weekly notes, tag coverage and untagged items front and center, with AI insights and one-tap prompts for monthly reviews, weekly summaries, to-do sorting and tag cleanup. Powered by DeepSeek with range-aware Q&A.' },
+    ai_pt1: { zh: '标签任务中心：优化所有现有标签、精简小标签并清理空标签，或开启自动生成标签。', en: 'Tag task center: optimize existing tags, merge small tags and clear empty ones, or enable auto-tagging on save.' },
+    ai_pt2: { zh: '范围感知问答：AI 只依据所选时间范围内的笔记作答，时间范围弹框逐行显示笔记数。', en: 'Range-aware Q&A: the AI answers only from notes in the selected period, with live note counts per range.' },
+    ai_pt3: { zh: 'Key 只保存在本机、不写入备份，仅生成时才发送所选笔记。', en: 'Your key stays on-device and out of backups; only selected notes are sent when generating.' },
     gal_h2: { zh: '一眼看见，用起来的样子', en: 'See it in action' },
-    gal_p: { zh: '从记录、整理到回顾，每个界面都为单手操作与快速记录而设计。', en: 'From capturing to organizing to reviewing, every screen is designed for one-handed use and fast capture.' },
-    cap1: { zh: '笔记列表', en: 'Note list' },
-    cap2: { zh: '相册瀑布流', en: 'Photo waterfall' },
-    cap3: { zh: '详情与评论', en: 'Detail & comments' },
-    cap4: { zh: 'AI 摘要', en: 'AI summary' },
-    cap5: { zh: '侧边栏标签', en: 'Drawer tags' },
-    cap6: { zh: '设置页面', en: 'Settings' },
+    gal_p: { zh: '从记录、AI 整理到统计与云同步，每个界面都为单手操作与快速记录而设计。', en: 'From capture and AI organization to statistics and cloud sync, every screen is designed for one-handed use.' },
+    cap1: { zh: '图文卡片 · Markdown', en: 'Cards · Markdown' },
+    cap2: { zh: 'AI 智能仪表盘', en: 'AI dashboard' },
+    cap3: { zh: '随机漫步 · 回望', en: 'Random walk · Look-back' },
+    cap4: { zh: '数据统计与趋势', en: 'Statistics & trends' },
+    cap5: { zh: '侧边栏 · 热力图', en: 'Drawer · Heatmap' },
+    cap6: { zh: '外观与主题', en: 'Themes' },
+    cap7: { zh: '导入导出 · 云同步', en: 'Import/export · Sync' },
     gal_hint: { zh: '← 左右滑动查看更多 →', en: '← Swipe to see more →' },
     per_h2: { zh: '个性化，数据也自由', en: 'Personalized, with data freedom' },
     per_p: { zh: '按你的习惯调整外观，用你熟悉的方式带走数据 —— 进出都自由。', en: 'Tune the look to your taste and take your data with you — free to come, free to go.' },
     per1_b: { zh: '外观随心', en: 'Look, your way' },
-    per1_s: { zh: 'Material 3 动态取色，明暗主题与跟随系统，正文字号四档可调。', en: 'Material 3 dynamic color, light/dark themes with system default, and four body font sizes.' },
+    per1_s: { zh: '四套风格主题、六种主题色，明暗主题与跟随系统，正文字号四档可调。', en: 'Four style themes, six accent colors, light/dark/system mode and four body font sizes.' },
     per2_b: { zh: '三语切换', en: 'Three languages' },
     per2_s: { zh: '简体中文、繁体中文与 English，应用内即时切换。', en: 'Simplified Chinese, Traditional Chinese and English, switchable in-app.' },
     per3_b: { zh: '导入导出', en: 'Import & export' },
-    per3_s: { zh: '支持 Markdown / TXT / HTML，本地 ZIP 完整备份含附件。', en: 'Markdown / TXT / HTML supported; full local ZIP backup with attachments.' },
+    per3_s: { zh: 'TXT / Markdown / HTML ZIP 导出，本地导入支持 Flomo，完整备份含图片与语音附件。', en: 'Export to TXT / Markdown / HTML ZIP, import from Flomo or Markdown, with full attachment backup.' },
     per4_b: { zh: '分享与同步', en: 'Share & sync' },
-    per4_s: { zh: '局域网浏览器查看、分享为图片、接收其他 App 分享的文字。', en: 'View in a browser over LAN, share as image, receive text shared from other apps.' },
+    per4_s: { zh: 'WebDAV 与 S3 兼容对象存储增量同步、云端恢复、自动备份、局域网浏览与分享图片。', en: 'Incremental sync via WebDAV or S3-compatible storage, cloud restore, auto-backup, LAN view and image sharing.' },
     cta_h2: { zh: '现在，开始记录', en: 'Start capturing now' },
-    cta_p: { zh: '把第一个灵感装进卡片里。Google Play 与 GitHub Releases 均可下载，最低支持 Android 8.0。', en: 'Put your first idea into a card. Available on Google Play and GitHub Releases; requires Android 8.0+.' },
+    cta_p: { zh: '把第一个灵感装进卡片里。Google Play、GitHub Releases 与测试版均可下载，最低支持 Android 8.0。', en: 'Put your first idea into a card. Available on Google Play, GitHub Releases and as a beta build; requires Android 8.0+.' },
     cta_btn1: { zh: '下载安装', en: 'Install Now' },
     cta_btn2: { zh: 'Google Play 下载', en: 'Google Play' },
     cta_btn_beta: { zh: '测试版下载', en: 'Beta Build' },
