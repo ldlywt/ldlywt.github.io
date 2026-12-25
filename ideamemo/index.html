@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html data-page-node-id="tADhoYZRkBb6waEbwZDvpb" data-sp-mode="scroll" lang="zh-CN">
+<head data-page-node-id="3MLcLzjbIXXns4ASG7tzEr">
+<script data-page-node-id="QMNhiAp6G8AHXElVE6h0cE" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="IVv4MazNKQQiSyrnDK7ZsD" charset="utf-8">
+<meta data-page-node-id="TfmGGuOg8Tu0rKdqD1xFVl" content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<meta data-page-node-id="c2IXhhTpCcgsoQC1hKLsHZ" content="IdeaMemo — 把灵感装进卡片里。一款隐私优先、基于 Jetpack Compose 的轻量级卡片笔记应用。" name="description">
+<title data-page-node-id="2AUn2xxxe8VsRtWgMmYPYT" data-pnid-children="mwT4o4OHWgKmSLD2b7pm2U">IdeaMemo — 把灵感装进卡片里</title>
+<link data-page-node-id="2Ac0dCR0oZCWDtvHt6qJVS" href="https://cdn.jsdelivr.net/fontsource/css/inter@5.2.8/latin-400.min.css" media="print" onload="this.media='all'" rel="stylesheet">
+<link data-page-node-id="vUMnevMY4tVqCA8S5gJQnX" href="https://cdn.jsdelivr.net/fontsource/css/inter@5.2.8/latin-600.min.css" media="print" onload="this.media='all'" rel="stylesheet">
+<link data-page-node-id="eANqlQCuyavIyauzBc1v9k" href="https://cdn.jsdelivr.net/fontsource/css/inter@5.2.8/latin-700.min.css" media="print" onload="this.media='all'" rel="stylesheet">
+<link data-page-node-id="kJf8skHut5hGIIZAUMX0hs" href="https://cdn.jsdelivr.net/fontsource/css/geist-mono@5.2.6/latin-500.min.css" media="print" onload="this.media='all'" rel="stylesheet">
+<style data-page-node-id="5iezqln6QP9voiNygxQjBa" data-pnid-children="OgMEn1k1h2eyprVeWDYS8T">
+:root {
+  --accent: #2563eb;
+  --accent2: #0ea5e9;
+  --accent-deep: #1e40af;
+  --bg: #ffffff;
+  --bg-soft: #f6f8fc;
+  --panel: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e6ecf5;
+  --shadow: 0 1px 2px rgba(15,23,42,.04), 0 12px 32px rgba(15,23,42,.06);
+  --shadow-lg: 0 20px 60px rgba(15,23,42,.12);
+  --radius: 18px;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--sans); line-height: 1.7;
+  -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
+}
+img { max-width: 100%; height: auto; display: block; }
+svg, canvas, iframe { max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono);
+  font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+  background: rgba(37,99,235,.08); border: 1px solid rgba(37,99,235,.16);
+  padding: 6px 12px; border-radius: 999px;
+}
+
+/* ---- nav ---- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px);
+  background: rgba(255,255,255,.82); border-bottom: 1px solid var(--border);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.02em; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 9px; flex: none;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: grid; place-items: center; box-shadow: 0 6px 16px rgba(37,99,235,.28);
+}
+.brand-mark span { color: #fff; font-size: 17px; line-height: 1; font-weight: 700; }
+.nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; color: var(--muted); }
+.nav-links a { transition: color .2s; }
+.nav-links a:hover { color: var(--accent); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 20px; border-radius: 12px; font-weight: 600; font-size: 14px;
+  cursor: pointer; transition: transform .2s cubic-bezier(.2,0,0,1), box-shadow .3s, background .2s;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff;
+  box-shadow: 0 10px 24px rgba(37,99,235,.28);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(37,99,235,.36); }
+.btn-primary:active { transform: translateY(0) scale(.98); }
+.btn-ghost { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn svg { width: 17px; height: 17px; }
+
+/* ---- hero ---- */
+.hero {
+  position: relative; overflow: hidden; padding: 84px 0 64px;
+  background:
+    radial-gradient(900px 480px at 88% 8%, rgba(14,165,233,.12), transparent 60%),
+    radial-gradient(720px 420px at 4% 42%, rgba(37,99,235,.09), transparent 62%),
+    linear-gradient(180deg, #fbfcff 0%, var(--bg) 100%);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(rgba(37,99,235,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.045) 1px, transparent 1px);
+  background-size: 44px 44px; mask-image: linear-gradient(180deg, #000, transparent 78%);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 78%);
+}
+.hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+.hero h1 {
+  font-size: clamp(38px, 6vw, 66px); line-height: 1.06; letter-spacing: -.045em;
+  margin: 22px 0 20px; font-weight: 800;
+}
+.hero h1 .grad {
+  background: linear-gradient(120deg, var(--accent-deep), var(--accent) 45%, var(--accent2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-lead { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 560px; margin: 0 0 30px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
+.hero-tags span { display: inline-flex; align-items: center; gap: 6px; }
+.hero-tags b { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.hero-visual { display: flex; justify-content: center; position: relative; }
+.hero-visual::after {
+  content: ""; position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(37,99,235,.16), transparent 66%); filter: blur(26px); z-index: -1;
+}
+.phone {
+  width: 100%; max-width: 288px; padding: 9px; border-radius: 40px;
+  background: linear-gradient(160deg, #263248, #111827);
+  box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255,255,255,.12);
+  transform: rotate(2deg);
+}
+.phone img { width: 100%; aspect-ratio: 1080/2400; object-fit: cover; border-radius: 32px; }
+
+/* ---- stats ---- */
+.stats { border-bottom: 1px solid var(--border); background: var(--bg-soft); }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat { padding: 30px 20px; text-align: center; position: relative; }
+.stat + .stat::before { content: ""; position: absolute; left: 0; top: 22px; bottom: 22px; width: 1px; background: var(--border); }
+.stat .num { font-family: var(--mono); font-size: clamp(26px, 3.4vw, 38px); font-weight: 500; color: var(--accent); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.stat .label { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+/* ---- section base ---- */
+section.block { padding: 88px 0; }
+.sec-head { max-width: 680px; margin-bottom: 44px; }
+.sec-head h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.2; letter-spacing: -.03em; margin: 16px 0 14px; font-weight: 800; }
+.sec-head p { font-size: 16px; color: var(--muted); margin: 0; }
+.sec-num { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: .1em; }
+
+/* privacy quote */
+.privacy { background: linear-gradient(180deg, var(--bg), #fbfcff); }
+.privacy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.quote {
+  border-left: 3px solid var(--accent); padding: 6px 0 6px 26px;
+  font-family: var(--serif); font-size: clamp(19px, 2.4vw, 25px); line-height: 1.6; color: var(--text);
+}
+.quote small { display: block; font-family: var(--sans); font-size: 14px; color: var(--muted); margin-top: 16px; }
+.check-list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
+.check-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
+.check-list .ic {
+  flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(37,99,235,.1); color: var(--accent); font-size: 13px; font-weight: 700; margin-top: 2px;
+}
+.check-list b { display: block; font-weight: 600; }
+.check-list span { color: var(--muted); font-size: 14px; }
+
+/* feature grid (2-col asymmetric, not 3 equal) */
+.feat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.feat-card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 28px; box-shadow: var(--shadow); transition: transform .3s cubic-bezier(.2,0,0,1), box-shadow .3s, border-color .3s;
+}
+.feat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(37,99,235,.35); }
+.feat-card .fi {
+  width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px;
+  background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(14,165,233,.12)); color: var(--accent);
+}
+.feat-card .fi svg { width: 22px; height: 22px; }
+.feat-card h3 { font-size: 19px; margin: 0 0 8px; font-weight: 700; letter-spacing: -.01em; }
+.feat-card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.feat-card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.feat-card.wide .copy p { max-width: 520px; }
+
+/* AI feature band */
+.ai-band { background: #0d1424; color: #eef3ff; position: relative; overflow: hidden; }
+.ai-band::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(620px 420px at 18% 30%, rgba(37,99,235,.24), transparent 62%),
+              radial-gradient(520px 420px at 82% 72%, rgba(14,165,233,.18), transparent 60%);
+}
+.ai-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.ai-band .eyebrow { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); color: #93c5fd; }
+.ai-band h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.18; letter-spacing: -.03em; margin: 18px 0; font-weight: 800; }
+.ai-band p { color: #aab8d4; font-size: 16px; max-width: 520px; }
+.ai-points { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
+.ai-points li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
+.ai-points .dot { flex: none; width: 20px; height: 20px; margin-top: 3px; border-radius: 6px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: grid; place-items: center; color: #fff; font-size: 11px; }
+.ai-points span { color: #c7d3ec; }
+.ai-visual { display: flex; justify-content: center; }
+.ai-visual .phone { max-width: 260px; transform: rotate(-2deg); }
+
+/* gallery */
+.gallery { background: var(--bg-soft); }
+.gallery-strip {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(210px, 1fr);
+  gap: 18px; overflow-x: auto; padding: 8px 4px 24px; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.shot { scroll-snap-align: start; }
+.shot .frame {
+  border-radius: 20px; overflow: hidden; border: 1px solid var(--border); background: #111827;
+  box-shadow: var(--shadow); transition: transform .3s cubic-bezier(.2,0,0,1);
+}
+.shot:hover .frame { transform: translateY(-5px); }
+.shot img { width: 100%; aspect-ratio: 1080/2400; object-fit: cover; object-position: top; }
+.shot .cap { font-size: 13px; color: var(--muted); margin-top: 12px; text-align: center; }
+.gallery-hint { text-align: center; font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* personalization strip */
+.personal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.personal .pill {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+.personal .pill b { display: block; font-size: 16px; margin-bottom: 6px; }
+.personal .pill span { color: var(--muted); font-size: 14px; }
+
+/* download cta */
+.cta-band { padding: 88px 0; background: linear-gradient(180deg, #fbfcff, var(--bg)); }
+.cta-box {
+  position: relative; overflow: hidden; border-radius: 28px; padding: 64px 40px; text-align: center;
+  background: linear-gradient(135deg, var(--accent-deep), var(--accent) 55%, var(--accent2));
+  color: #fff; box-shadow: 0 24px 60px rgba(37,99,235,.28);
+}
+.cta-box::after {
+  content: ""; position: absolute; width: min(520px, 90%); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.18), transparent 62%); right: -120px; top: -180px;
+}
+.cta-box h2 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -.03em; margin: 0 0 14px; font-weight: 800; position: relative; }
+.cta-box p { color: rgba(255,255,255,.86); font-size: 16px; margin: 0 auto 30px; max-width: 560px; position: relative; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; position: relative; }
+.btn-white { background: #fff; color: var(--accent-deep); box-shadow: 0 10px 24px rgba(0,0,0,.14); }
+.btn-white:hover { transform: translateY(-2px); }
+.btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }
+.btn-outline:hover { background: rgba(255,255,255,.12); }
+.cta-note { font-family: var(--mono); font-size: 12px; color: rgba(255,255,255,.72); margin-top: 22px; position: relative; }
+
+/* footer */
+.footer { border-top: 1px solid var(--border); background: var(--bg-soft); padding: 40px 0; }
+.footer-inner { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+.footer a { color: var(--accent); }
+.footer .stack { max-width: 620px; line-height: 1.8; }
+
+/* reveal */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,0,0,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .hero-grid, .privacy-grid, .ai-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual { order: -1; }
+  .phone { transform: none; }
+  .ai-visual .phone { transform: none; }
+  .feat-card.wide { grid-template-columns: 1fr; gap: 18px; }
+  .nav-links { display: none; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 18px; }
+  section.block { padding: 64px 0; }
+  .hero { padding: 56px 0 48px; }
+  .hero h1 { letter-spacing: -.035em; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(3)::before { display: none; }
+  .stat + .stat::before { display: none; }
+  .stat { border-bottom: 1px solid var(--border); }
+  .stat:nth-child(odd) { border-right: 1px solid var(--border); }
+  .feat-grid, .personal { grid-template-columns: 1fr; }
+  .cta-box { padding: 48px 22px; border-radius: 22px; }
+  .gallery-strip { grid-auto-columns: 74%; }
+  .nav-inner { height: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body data-page-node-id="HRPNrVuXZEISDx5gdwvZf5">
+
+<nav data-page-node-id="ndpOsmH1hMILo6UfxkJ5pi" class="nav">
+  <div data-page-node-id="5BKXwFm25HaV8F3Ky4UBr2" class="wrap nav-inner">
+    <a data-page-node-id="53Y2QXcARrJ1RU00Erhqff" class="brand" href="#top"><span data-page-node-id="WFynWe74DwE3AU16Z7qC5I" class="brand-mark"><span data-page-node-id="AxYCH7h4KJZfRmxCLfuJyG"><!--pnid:uaL0aelc4M8jNKB7iYxJgX-->I</span></span><!--pnid:D7Tdvef4JDyPfZGXQiLG42-->IdeaMemo</a>
+    <div data-page-node-id="cP0z8wTnHL4OiIoDCtjY5X" class="nav-links">
+      <a data-page-node-id="mUT9yFWjJIp2Px69xNolQh" href="#features"><!--pnid:6ssOraOLnp8A8tVx96TQro-->功能</a>
+      <a data-page-node-id="VbO0wVTHE9JNv8XFR0QOW0" href="#ai"><!--pnid:7mcCBsSi5BlnKpZa3UkKbD-->AI 摘要</a>
+      <a data-page-node-id="PqWTv3WhJfiywU6y9qv1BB" href="#gallery"><!--pnid:NUTzKrs42l9sY5OmxHfue7-->截图</a>
+      <a data-page-node-id="WxhFgHLN5vXdRTSRUfyti3" href="#download"><!--pnid:bNTNwI3umSak80AtuUM4Gu-->下载</a>
+    </div>
+    <a data-page-node-id="nsNh9xAsYldZIp1IQQzI4a" class="btn btn-primary" href="#download"><!--pnid:vpm9Z8mMrvgir0e2f1Qvxg-->获取应用</a>
+  </div>
+</nav>
+
+<header data-page-node-id="Vebh7YZ9bsV2RMLfjJrpLE" class="hero" id="top">
+  <div data-page-node-id="E1r2aTNBvXFi8RzNao0Gcx" class="wrap hero-grid">
+    <div data-page-node-id="S49GY2DEKVazjBsCAHshd1">
+      <span data-page-node-id="AY2GN4KOleAMpAcrgPUCO8" class="eyebrow"><!--pnid:WfrD50qRLqgxoffJYRsLk3-->● PRIVACY-FIRST NOTE APP</span>
+      <h1 data-page-node-id="Vcjvr7Y0kpmbp7VGC9oiKP"><!--pnid:m0XgnXVyrpqtzVh2vulvcw-->把灵感，<br data-page-node-id="M6f2XQbGTZmWbhxBXZQ2ZO"><!--pnid:rvlcCKvXpxU3syGGntLID1-->装进<span data-page-node-id="tD3BGiMl4I1eQszSbIBEwW" class="grad"><!--pnid:jshMFkTvgffCTI1S4ki5Yq-->卡片</span><!--pnid:giEXk8QwCU4oqmm42kmLlt-->里。</h1>
+      <p data-page-node-id="hvHz5rjgWaZfDwWqpX9nFw" class="hero-lead"><!--pnid:J4oZj2f6ojnZptxSmoKIf9-->一款用 Jetpack Compose 打造的轻量级卡片笔记应用。以标签组织灵感，图文、语音、Markdown 自由记录 —— 数据默认只留在你自己的设备上。</p>
+      <div data-page-node-id="rkmKamVrhDClxXSz9kb2uS" class="hero-cta">
+        <a data-page-node-id="rqDpp3asR72LtVhFszxJKK" class="btn btn-primary" href="#download"><!--pnid:G3sGCBpsHqoZ6cgPbv6fNh-->免费下载 <svg data-page-node-id="6PJRdx8THmzpi10EAjWkjb" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path data-page-node-id="QJuENr9XkcpsK5dE4UK5fe" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a data-page-node-id="Tzh6nTOliWBjmayKR5bMjn" class="btn btn-ghost" href="https://github.com/ldlywt/IdeaMemo" rel="noopener" target="_blank"><!--pnid:69ic7kfrWCXSSt9XSlUpvi-->在 GitHub 查看 <svg data-page-node-id="pU3s6NT3JIRPzZUEhVr14H" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path data-page-node-id="AyObDPah2fI6ZIeSbvCjby" d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </div>
+      <div data-page-node-id="RFQJtBv2Q7iOSaB2dHetLo" class="hero-tags">
+        <span data-page-node-id="d5qiIJwh7B4CBbfwi88wuG"><b data-page-node-id="hWnY9tHa4sp6Md6H9CPOl6"></b><!--pnid:nNpmvMrBeOGXG6ByyAHYDT-->本地优先，隐私可控</span>
+        <span data-page-node-id="nKfsKa35E0uYphAtnKGaN2"><b data-page-node-id="ReF50uUKZqszoYJf8LRQAe"></b><!--pnid:g3obQuLgW38p3YUh37ahbu-->Material 3 动态取色</span>
+        <span data-page-node-id="avzho28nb8QFslDLZbDSna"><b data-page-node-id="4bZohjUpjxiU6l5bLOpQ4H"></b><!--pnid:QZzGN9Sip3yGGEcpwCM2Mi-->GPL v3.0 开源</span>
+        <span data-page-node-id="VDS84QfZugjSwrO1tmHVkY"><b data-page-node-id="gmQ29Ny3gCk29ZGt4F3BcW"></b><!--pnid:0XFPfNXA9UAtllbOI4ztoW-->最低 Android 8.0</span>
+      </div>
+    </div>
+    <div data-page-node-id="JxGglQWaKWu4vfUYDqFdeB" class="hero-visual">
+      <div data-page-node-id="0uIyvGY2D1jF72bGohXpnm" class="phone"><img data-page-node-id="KbrNlS0GlydQb9pJXhsnP5" alt="IdeaMemo 笔记列表界面" height="2400" src="image/JdPbhRKHnwndFMBqCA5k3s.png" width="1080"></div>
+    </div>
+  </div>
+</header>
+
+<div data-page-node-id="FawagipOtNN2hBPWs5LeNy" class="stats">
+  <div data-page-node-id="EwhkdStpM871Tx3LHja89T" class="wrap stats-grid">
+    <div data-page-node-id="G7J1LGfUYukuIrxS6s3XKe" class="stat"><div data-page-node-id="3lYRB56PArHAzhG36PEQhY" class="num" data-count="100" data-suffix="%"><!--pnid:JIp0GByZEtaZ3YmefCE5Uc-->0%</div><div data-page-node-id="lqcUxp6moiHiaz2v31MYFS" class="label"><!--pnid:ZsPA0UdQBxf473oFAkSrmr-->数据默认留在本地</div></div>
+    <div data-page-node-id="zD38lQzblxaR2TlHnArPJ5" class="stat"><div data-page-node-id="bpAgCylEGxzQJd9eC2nJoQ" class="num" data-count="3" data-suffix><!--pnid:JaXPgvgDrNpMC4pHyjPJ0c-->0</div><div data-page-node-id="L6nvFpSSjeAFZ8hPBpQPKK" class="label"><!--pnid:2fJwEaMVvy7eyi4n3wLZeL-->界面语言可选</div></div>
+    <div data-page-node-id="ByrFktaisayzrdd57MRUKf" class="stat"><div data-page-node-id="Qhi6UjOeBvEwYqyLODjd57" class="num" data-count="6" data-suffix=" 大"><!--pnid:YhLG8W9mrOvVr77VuhKkLt-->0</div><div data-page-node-id="G1xVn5onIxcR0SfcDrxe2v" class="label"><!--pnid:8D688i43XNBunTiHrko6z2-->核心功能板块</div></div>
+    <div data-page-node-id="peHBUCBt5o72JIAgRIJfFw" class="stat"><div data-page-node-id="spbsmQ2Cwt0FqbtRPBQGcP" class="num" data-count="8" data-suffix=".0+"><!--pnid:Eja7mcY6X5s2cNgP0fuYA2-->0</div><div data-page-node-id="nWOT6dTrf8ywBJqDXjdTtE" class="label"><!--pnid:iwtg3gvJS3kh1aNPguIcNZ-->Android 最低版本</div></div>
+  </div>
+</div>
+
+<section data-page-node-id="K0BpQiUOIzCPIYSQVpKUmz" class="block privacy" id="privacy">
+  <div data-page-node-id="kAlpNsqEiEmPON1nt58ySM" class="wrap privacy-grid">
+    <div data-page-node-id="Oc4zri2paW3uaMHFUJWOIR" class="reveal">
+      <span data-page-node-id="cJ8hSQsGabXTfryvTer1IO" class="sec-num"><!--pnid:s5RI3tUuY5suLQyxXi7yTz-->01 / PRIVACY</span>
+      <div data-page-node-id="y1zOtuOVPuArj0pZVp5zS4" class="quote" style="margin-top:18px"><!--pnid:DMTmVbabTEj1n3PcLddGGB-->
+        你的想法，不该住在别人的服务器上。
+        <small data-page-node-id="FoUCb7dAKrnboPTAMHOgVf"><!--pnid:76eoL6AeTFACx7wJHyAvXw-->从第一条笔记开始，IdeaMemo 就把数据的所有权交还给你。</small>
+      </div>
+      <ul data-page-node-id="SGbFwhMszwjzRHcQPKFzY1" class="check-list">
+        <li data-page-node-id="sP5hvQwMMCqUz8qQOD2ZpH"><span data-page-node-id="WH2sFN6PgrgAIQWV4kbMoQ" class="ic"><!--pnid:Lu0tSECpoWTBhEHPnLvjpC-->✓</span><div data-page-node-id="Fx6lCJAvby1zGdrPV1Qa98"><b data-page-node-id="tiYF5QQPRBFUgiWGCokdt9"><!--pnid:uGegcwrIf4CktwjXR4KaJT-->几乎不申请权限</b><span data-page-node-id="RYxr5yAGv3wuTGiuXviEH6"><!--pnid:NesrKS0AHMjJU4oB9ft4ZE-->所有笔记、图片与录音都保存在本地数据库。</span></div></li>
+        <li data-page-node-id="uds8VEat9aE5dTJDSXxNej"><span data-page-node-id="7mphONi2QekR3iNmjQWabo" class="ic"><!--pnid:YpnZoGBtbCgauoSQa25bbj-->✓</span><div data-page-node-id="R2GFK3ZtJN5zXreSg1qX2x"><b data-page-node-id="uOprpxlXmwSi2EHDeEe4ST"><!--pnid:WKmXvt8OgfzRSDdJIUTxkN-->生物识别锁</b><span data-page-node-id="DsvJuA2KARKo2xxFEebgdn"><!--pnid:fSLQDaBAnlcPB8zgSwVDAM-->指纹或人脸一触即开，守住私人空间。</span></div></li>
+        <li data-page-node-id="GQbKW7TZcprKaLVkrNy3uT"><span data-page-node-id="kHFuFNHndlcigfqufwWy3x" class="ic"><!--pnid:g2fbvdEtZ6novJbMRrUpdY-->✓</span><div data-page-node-id="CaVEg4M5tgxhNHN9KM8jhW"><b data-page-node-id="nrrpciGyMz600MK7eq9mmL"><!--pnid:SY5aMNLnGEFyHzh9smJSEo-->同步由你决定</b><span data-page-node-id="QsdH8YnIEbHFBdjLxYF8f3"><!--pnid:eU2qtIwb83HxgfTtIzLumH-->想备份时，再连上你自己的 WebDAV 私有云。</span></div></li>
+      </ul>
+    </div>
+    <div data-page-node-id="mN0pT9dYSJrUKHxe2ZtnEZ" class="reveal">
+      <div data-page-node-id="mko4O5T324QpYtr7Z1fVEp" class="feat-card" style="box-shadow:var(--shadow-lg)">
+        <span data-page-node-id="49CDLdL27KePq5onMlbW9q" class="eyebrow"><!--pnid:fAkxHMkKnFvMPFb5tCDWyz-->LOCAL FIRST</span>
+        <h3 data-page-node-id="Sy0IkiBYjtOhWHwSGlBfFH" style="font-size:24px; margin:16px 0 10px"><!--pnid:47gWjSNz7MMJl39kZ5XnDm-->把记录这件事，变简单。</h3>
+        <p data-page-node-id="GK0CKqHEPjAmdM4aoapxOs"><!--pnid:rvfTWdNDlsUNDvrVdeyd8T-->没有账号，没有云端绑定，打开就能写。离线可用，速度自然流畅 —— 灵感来的时候，不该被任何加载动画打断。</p>
+        <div data-page-node-id="OU9x907tErwPNHIFux3N8w" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:18px">
+          <span data-page-node-id="ALsYo6DbsdvubbpHKhvBrx" class="pill" style="background:var(--bg-soft); border:1px solid var(--border); border-radius:999px; padding:6px 12px; font-size:12px; color:var(--muted)"><!--pnid:ITwylEiBn8XmofXNnX0YW0-->离线可用</span>
+          <span data-page-node-id="CEPEnERx5FGc7hOhrpy5CA" style="background:var(--bg-soft); border:1px solid var(--border); border-radius:999px; padding:6px 12px; font-size:12px; color:var(--muted)"><!--pnid:XsvrPdVAolS6g5BpN15Lv7-->零账号</span>
+          <span data-page-node-id="TDHKjzkfRDg5ABHliaMinm" style="background:var(--bg-soft); border:1px solid var(--border); border-radius:999px; padding:6px 12px; font-size:12px; color:var(--muted)"><!--pnid:hgCAQpwgH1RgcVggIjj6Oc-->秒开秒记</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-page-node-id="SsP6TZibIkaAqtyrfOxIeq" class="block" id="features">
+  <div data-page-node-id="RT1i8vvBQt2EEMqS0vCy55" class="wrap">
+    <div data-page-node-id="tEkomwq8mFCsS3gGiVWA6t" class="sec-head reveal">
+      <span data-page-node-id="KwHP1pqO3AGGdKddpucDnQ" class="sec-num"><!--pnid:DGLMXmGnUCUbQNy1qLRlXl-->02 / FEATURES</span>
+      <h2 data-page-node-id="RJtgYQVwMFR7xadiJydjzX"><!--pnid:C1gU7mc2x0CefYbd03kNPg-->记录，本该如此轻盈</h2>
+      <p data-page-node-id="JdRnAgxoMdKuKHngdVcg20"><!--pnid:MhTtfCIMILHvJZpKqtPT8F-->从一段文字到一张图片、一条语音，所有灵感都能被妥帖安放，又以你习惯的方式被找回。</p>
+    </div>
+    <div data-page-node-id="QA6QoGrgqQRfHKXDzHR4jZ" class="feat-grid">
+      <div data-page-node-id="u5RK3Zkd1WCGVJBLnpYRXK" class="feat-card reveal">
+        <div data-page-node-id="5chStWvoBLfz84T6p25nhK" class="fi"><svg data-page-node-id="HHI6PFCuHutc5mfnLGRQym" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path data-page-node-id="ncJOmfegMfYQgTupFzKqEq" d="M4 5h16M4 12h10M4 19h7"/></svg></div>
+        <h3 data-page-node-id="NQ6KkIVi123CFgoyU987pe"><!--pnid:kIILxDl8nMxp2Myc56i3gD-->卡片笔记 · Markdown</h3>
+        <p data-page-node-id="l2dVKCjNOIGHq6mOnyfUGv"><!--pnid:F8A9FgmEc8Mbc6JAVUwaSn-->图文混排与可选标题，正文以 Markdown 渲染，让每一条笔记都清晰好看。</p>
+      </div>
+      <div data-page-node-id="KcxCCY5hH0tarSDLf1OtYg" class="feat-card reveal">
+        <div data-page-node-id="Gph9QDOeUcZ59s1KryzV4C" class="fi"><svg data-page-node-id="vKcQS2eUd46V7yFPYaLTtR" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path data-page-node-id="YIMsFrVVV93qmlGdoHq49D" d="M12 3v12M8 7v6M16 7v6M5 11v2M19 11v2"/><rect data-page-node-id="u3cRyT8puhhpHQ7c3oPNC0" height="4" rx="2" width="18" x="3" y="17"/></svg></div>
+        <h3 data-page-node-id="Kuf0CFuF96tuSM6Xa7R3Xv"><!--pnid:XMFFQcmQdAPOuw86WIn0Mn-->语音笔记</h3>
+        <p data-page-node-id="sQHqntNJsR1T7L6XIMpIz9"><!--pnid:HSlxsHOkeX1s2PJMz4ndc2-->应用内直接录音，首页、日历、详情页随处显示，点按即可播放。</p>
+      </div>
+      <div data-page-node-id="ZxuYjoV22OvgRw2dmCcgOJ" class="feat-card reveal">
+        <div data-page-node-id="v5FIWUo2GxL2Z1nmXydMHI" class="fi"><svg data-page-node-id="OqkcTaJ7aeAPlK9Jtretpx" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path data-page-node-id="ViX8oeEKDZFvfLzQA07bul" d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3 data-page-node-id="KT2e6cA7H1Zi0q7cIfioBK"><!--pnid:b48vFdD73cBDUDjWmcBBWP-->标签与搜索</h3>
+        <p data-page-node-id="s5EqSdCEO2QfUMTCFyX6uN"><!--pnid:fdinCJbG3nflSfAjfZQjdb-->以 #TAG 索引灵感，支持默认标签与拼音排序；全文搜索配历史胶囊，一搜即得。</p>
+      </div>
+      <div data-page-node-id="gh4UxE6gHKTTY3nh2kBlHG" class="feat-card reveal">
+        <div data-page-node-id="BaHSVe64NJLxB6ND9zBdI5" class="fi"><svg data-page-node-id="Ml9NGyJvYB6DowqqoFmXaI" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect data-page-node-id="3FKRe0dpwdTe3q53dPqBpX" height="7" rx="1" width="7" x="3" y="3"/><rect data-page-node-id="GAWS7ZorzftULyYoa3tYwU" height="7" rx="1" width="7" x="14" y="3"/><rect data-page-node-id="y8iD8fH6EzYbAtHGb3swD9" height="7" rx="1" width="7" x="3" y="14"/><rect data-page-node-id="0ke5v4t59JQjvy6ieLGO03" height="7" rx="1" width="7" x="14" y="14"/></svg></div>
+        <h3 data-page-node-id="gF436bBKwDMNU6DOvGoz5z"><!--pnid:JIV22e8DGc9r0Y9ZAXLBtH-->相册瀑布流</h3>
+        <p data-page-node-id="5ehlwjrJc3DqAdeiDmdhRY"><!--pnid:Qtno58JJDzS3KgRvVtYEIF-->小红书风格集中浏览所有带图片的笔记，让回忆以画面先行。</p>
+      </div>
+      <div data-page-node-id="eqVRVdaafvnoCQyQQCDrb3" class="feat-card wide reveal">
+        <div data-page-node-id="6C7QIBpVLEuq9CCXePI5t1" class="copy">
+          <span data-page-node-id="9JwwOuxv4lOjbwarKpU5n6" class="sec-num"><!--pnid:33jNqTGIolyEz7ko3G7qr2-->BONUS</span>
+          <h3 data-page-node-id="22LqyCDKaOwoyzDxiw15Vo" style="font-size:22px; margin:12px 0 10px"><!--pnid:5RCrnoHGeMmTkGO32pDrPN-->回顾、发现与随手记</h3>
+          <p data-page-node-id="53ZeZknxljEB4brVPIlhK2"><!--pnid:10NEbZfwKZnwjb1ch6mgBQ-->日历视图配合贡献热力图，记录节奏一目了然；随机漫步随时翻出一条旧笔记；统计分析汇总天数、字数与图片数；悬浮速记球悬浮在任意应用之上，点按即记，无需来回切换。</p>
+        </div>
+        <div data-page-node-id="yALO7lbpoFIIZeJN88GW83" style="display:grid; gap:12px">
+          <div data-page-node-id="5gLqxtmL3gsRWM8gZRjn4G" style="display:flex; gap:12px; align-items:center; background:var(--bg-soft); border:1px solid var(--border); border-radius:12px; padding:14px 16px"><span data-page-node-id="iyCOzcGKjyKjbvP4sMmgXb" style="font-family:var(--mono); color:var(--accent); font-size:13px"><!--pnid:EEJbtdkyPdWmHHD6XXVk0O-->01</span><span data-page-node-id="pWjWdeof2zSm6SGRA4EQ92" style="font-size:14px"><!--pnid:J3mNgDAthbpqUcvEBuuc0P-->日历 · 热力图 · 日期筛选</span></div>
+          <div data-page-node-id="v0TraSQktzBAJR2sIs0Ohw" style="display:flex; gap:12px; align-items:center; background:var(--bg-soft); border:1px solid var(--border); border-radius:12px; padding:14px 16px"><span data-page-node-id="B5uc4CKKicF5BWBcLyn4o7" style="font-family:var(--mono); color:var(--accent); font-size:13px"><!--pnid:l5mDFEIUMlJAOtKadwjRPe-->02</span><span data-page-node-id="1IHBJGynkJlNLOAHth10va" style="font-size:14px"><!--pnid:GiRQkRy05nj9QrO1J4mjob-->随机漫步 · 统计分析</span></div>
+          <div data-page-node-id="sSQWRqHAh10YQ6fFZo2qNb" style="display:flex; gap:12px; align-items:center; background:var(--bg-soft); border:1px solid var(--border); border-radius:12px; padding:14px 16px"><span data-page-node-id="jsFthpTeH1CW74jYrTbbpL" style="font-family:var(--mono); color:var(--accent); font-size:13px"><!--pnid:YH5bkblIRnoSLRqzVScAPd-->03</span><span data-page-node-id="l189UTTyXa76XAtzKmvc4j" style="font-size:14px"><!--pnid:AYKiVXCqDsAeFocbH2Trwr-->悬浮速记球 · 跨应用速记</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-page-node-id="Wrt82CXADdwV9wevct51xV" class="block ai-band" id="ai">
+  <div data-page-node-id="Bx1L85VhqkvHtWkoYiN0jR" class="wrap ai-grid">
+    <div data-page-node-id="rfrkozTukV9LHrHIRCRj30" class="reveal">
+      <span data-page-node-id="hqIlSIsrKsUt2IhLGyecN7" class="eyebrow"><!--pnid:miGe5Maoe6fIC8f0i8cecY-->✦ IDEA MEMO PRO</span>
+      <h2 data-page-node-id="xcRJY61Uh5NlzcyQpnTtSs"><!--pnid:aIPAH7eMQ9xWIN4AIaNiOQ-->AI 摘要，<br data-page-node-id="70TcTLYz6APdwNJtxaSJ3S"><!--pnid:kaxY3PZZM54kT8uBmsXgZW-->让笔记替你思考。</h2>
+      <p data-page-node-id="ZcXMP6UmbTZiRB5vDnAF47"><!--pnid:JtRufRGAt7uzJpHjO3d7ZT-->接入 DeepSeek，一键总结最近 7 天、1 个月、3 个月或半年的笔记，把零散的记录变成清晰的脉络与洞察。</p>
+      <ul data-page-node-id="vn4IEUajybA6E3lZDVLgsB" class="ai-points">
+        <li data-page-node-id="8rn144mHIdTEh29i3EBbnk"><span data-page-node-id="EWXvYcIcUTKqaom7c2pNdC" class="dot"><!--pnid:yzmohPUu7oM6QCvUdgZhNV-->✓</span><span data-page-node-id="bd6XO5Op5IOKNH6JNFMttw"><!--pnid:iXlWSzm9gW71qQVaFMe2DA-->自定义提问：AI 只依据所选时间范围内的笔记作答，不编造内容。</span></li>
+        <li data-page-node-id="HUDtv2jZ4NpFFGWstHIM8E"><span data-page-node-id="AYPX4x4obAr7FQKFCrDXiy" class="dot"><!--pnid:R2ja7d3FsxDCSUCLmSzIQO-->✓</span><span data-page-node-id="N3ZYURUUKv2U4I8kZIASBq"><!--pnid:xWGHATZeIfkCzPOmA8ja2a-->Key 只保存在本机、不写入备份，仅生成时才发送所选笔记。</span></li>
+        <li data-page-node-id="GnN6uky2A97HjyzcXCVy4y"><span data-page-node-id="pZ0vWUCCJN8z6vvZY4ClKI" class="dot"><!--pnid:GkYFo2hyTZJDERzViroA2G-->✓</span><span data-page-node-id="NKz8w1hfl5GyULcibFKE5w"><!--pnid:w061SUFXqjwRT3gVIbTEtw-->一键连通测试，随时确认 DeepSeek Key 是否可用。</span></li>
+      </ul>
+    </div>
+    <div data-page-node-id="GBNE70SgnJIzy7Ph8VVMcF" class="ai-visual reveal">
+      <div data-page-node-id="lf6PIh1mQw3nUwOZ3xkHNh" class="phone"><img data-page-node-id="87GWzXnndVq5ulmQojlXZt" alt="IdeaMemo AI 摘要界面" height="2400" src="image/VhwBp86nybxKBaRKyWTo7V.png" width="1080"></div>
+    </div>
+  </div>
+</section>
+
+<section data-page-node-id="jP9cAqe1u7YbJA7BhhggFL" class="block gallery" id="gallery">
+  <div data-page-node-id="iKUugEuNxKAXz6BTUmELI9" class="wrap">
+    <div data-page-node-id="1HGJMjSaHrZY6ROc54KiBw" class="sec-head reveal">
+      <span data-page-node-id="H4DQcBVtGxmzmAFKoiu6aC" class="sec-num"><!--pnid:ADsFtwqyi1fJVI5tyYoGhu-->03 / SCREENSHOTS</span>
+      <h2 data-page-node-id="jWzuD1VdHcHy2toBm0Oipx"><!--pnid:VTXEh3gCMachBSsZ9N8Odb-->一眼看见，用起来的样子</h2>
+      <p data-page-node-id="72WtgVQW8TojRUyAyDZf3P"><!--pnid:hCztYaoCVh8M2EWUSB06V2-->从记录、整理到回顾，每个界面都为单手操作与快速记录而设计。</p>
+    </div>
+    <div data-page-node-id="UhYzFq3xnacbSE5PZQVq4d" class="gallery-strip">
+      <div data-page-node-id="mLQ4odalWVACOfOzxjkLiH" class="shot"><div data-page-node-id="RPJ9KpN3mMquiULSAzx0Lk" class="frame"><img data-page-node-id="k0uBZVOrw91Bvh2lVSXhhK" alt="笔记列表" height="2400" src="image/JdPbhRKHnwndFMBqCA5k3s.png" width="1080"></div><div data-page-node-id="3Fc4rsU4rJPN4fML6L1XJR" class="cap"><!--pnid:cEGSecKU7KeOzJaIMRx6Fm-->笔记列表</div></div>
+      <div data-page-node-id="6eXvphSgwYZDaHQRivoMU4" class="shot"><div data-page-node-id="WftR6qEzC4WhqljKl7d4Fp" class="frame"><img data-page-node-id="4hjAXeqvDgrFRRXvA2vpY2" alt="相册瀑布流" height="2400" src="image/yHONrszT6Ddlj6BmylrWSF.png" width="1080"></div><div data-page-node-id="x5HTJmcoB0AW39eboLRTVE" class="cap"><!--pnid:k00NmQrAgTuqhjr3CPUnXP-->相册瀑布流</div></div>
+      <div data-page-node-id="66vfAvkCOrHLVHIk2JNrfQ" class="shot"><div data-page-node-id="5dDDpFDXeQawhm0FmJw5vb" class="frame"><img data-page-node-id="vcc5NB9caI5RSh07q0hR63" alt="笔记详情与评论" height="2400" src="image/VYQ5A96gnLO9GD0S3czznn.png" width="1080"></div><div data-page-node-id="6BGE2GS9rEaEZU5E3gmjVf" class="cap"><!--pnid:nIN0pYtARLWlyCuR5oogJE-->详情与评论</div></div>
+      <div data-page-node-id="POEPj03GrAbwMQ5VaORb2o" class="shot"><div data-page-node-id="Rd1UYJEuAG5ZnmNFVO2fYn" class="frame"><img data-page-node-id="ijrvl0rtkPtHk41fUHlYIX" alt="AI 摘要" height="2400" src="image/VhwBp86nybxKBaRKyWTo7V.png" width="1080"></div><div data-page-node-id="j3fejWkENajqjN7txDxbJq" class="cap"><!--pnid:kIKes0PlHLTuoWMrNrxVL0-->AI 摘要</div></div>
+      <div data-page-node-id="ZXPlVDdD6FVRMklwPKHd2w" class="shot"><div data-page-node-id="grQEwNsck1TZhduQpFC88A" class="frame"><img data-page-node-id="biQdOWAF4fyaGQCMLXCTDV" alt="侧边栏标签" height="2400" src="image/lz9UW6yKoYk1XswLA09scv.png" width="1080"></div><div data-page-node-id="AOOuz3oh7sR2W7c3WUwoGa" class="cap"><!--pnid:C9IwIfBvFREbdjsAghl8ao-->侧边栏标签</div></div>
+      <div data-page-node-id="IvtLb0a7ZKfhRBSI5cXnW1" class="shot"><div data-page-node-id="FCAPZs2fGPBKXIWgOcsugN" class="frame"><img data-page-node-id="H8eOKHfOqD6OckabRPCZfj" alt="设置页面" height="2400" src="image/tuVUGtdCEGjNAggOqlptel.png" width="1080"></div><div data-page-node-id="QQ7sz3PXI0Bhc1FTZRiCYv" class="cap"><!--pnid:RsAUvGaIPUdR9gAtSv6abf-->设置页面</div></div>
+    </div>
+    <p data-page-node-id="6JTiIrGS6LyfhlFbIqkqR2" class="gallery-hint"><!--pnid:H701tbV1aMq4bKH1ZgKAXs-->← 左右滑动查看更多 →</p>
+  </div>
+</section>
+
+<section data-page-node-id="JfljVmlqTnejOrEmLiCPIZ" class="block" id="personal">
+  <div data-page-node-id="3Ygru8ffyVgyM84J8boQhl" class="wrap">
+    <div data-page-node-id="ulW4tAIcaDQpupBuXnoRxP" class="sec-head reveal">
+      <span data-page-node-id="MM3k0KjYYumVxzBovwRR0r" class="sec-num"><!--pnid:czE3L0x7xHw1M2VtDnb5Ca-->04 / MORE</span>
+      <h2 data-page-node-id="CFZQBLLdWYcYXTpwOyfkCw"><!--pnid:X9Yvf0nwMx4chKc2nNYlaP-->个性化，数据也自由</h2>
+      <p data-page-node-id="eAZWtGx0s1fplP0vFgw3Y6"><!--pnid:SmImZMTmGy3ewp2OmuBf7S-->按你的习惯调整外观，用你熟悉的方式带走数据 —— 进出都自由。</p>
+    </div>
+    <div data-page-node-id="s9FHnt5ciCP8u2G6gpfzT0" class="personal">
+      <div data-page-node-id="8ldiTZnfVbdEXYhKZHXldq" class="pill reveal"><b data-page-node-id="OjskVjn7L3jGPs1axidC74"><!--pnid:jlQwTVZxfk4sMvHoQqLJdb-->外观随心</b><span data-page-node-id="ShraWjfyhVzpo0xh7qEWw4"><!--pnid:iWEds624ikQTo9eB5GLm6i-->Material 3 动态取色，明暗主题与跟随系统，正文字号四档可调。</span></div>
+      <div data-page-node-id="zRFi6XM8ixvKoAOYM77cOh" class="pill reveal"><b data-page-node-id="GwSke1Rir3wUFxG2yWwu1A"><!--pnid:X8zXA7mv3jtdqLRLKK7IOl-->三语切换</b><span data-page-node-id="62NrTJLbbSRR4lMlRXRvVN"><!--pnid:g1DK2I2Cgtrb7DAgI0Zunz-->简体中文、繁体中文与 English，应用内即时切换。</span></div>
+      <div data-page-node-id="vIpwTK8SHs1icHqqZubF8m" class="pill reveal"><b data-page-node-id="OhOPFoKvRrTfOf2HplXXyH"><!--pnid:zjcwrHvRxjqiGByeABSBne-->导入导出</b><span data-page-node-id="6J5bBBW7MIIicEHpgiR9zX"><!--pnid:OAZ7uXzI5DnZqZhVmhBFZW-->支持 Markdown / TXT / HTML，本地 ZIP 完整备份含附件。</span></div>
+      <div data-page-node-id="AUBYF8a85c1gXsgKiekTIw" class="pill reveal"><b data-page-node-id="Cl9WuvqcQpZVT6O7HfJx4z"><!--pnid:JUezhS1x6LG1qUCkxaFr6A-->分享与同步</b><span data-page-node-id="JQTGwyEdSIKeew9hZMmjCb"><!--pnid:u1qxU5E8c3qMzOVZqjMagS-->局域网浏览器查看、分享为图片、接收其他 App 分享的文字。</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-page-node-id="gyU3GWR77K0kRBjGuQmLQs" class="cta-band" id="download">
+  <div data-page-node-id="WNfSVVKPpjGlvnDy9FdCnC" class="wrap">
+    <div data-page-node-id="PSR2r5guH5KWXPxhOh8vwv" class="cta-box reveal">
+      <h2 data-page-node-id="nbnV5A9MHJzmHgq2gfiw8C"><!--pnid:O8F4ShZmuTzzXsetX9Dbrv-->现在，开始记录</h2>
+      <p data-page-node-id="sN7vYmkO7v59QMXW92SvfA"><!--pnid:EIn4PpM1yTbN8HDsEs1vV8-->把第一个灵感装进卡片里。Google Play 与 GitHub Releases 均可下载，最低支持 Android 8.0。</p>
+      <div data-page-node-id="9RDZI9UCMvnTMrLlpX1yIS" class="cta-actions">
+        <a data-page-node-id="onpEIgLAC6oibMtZAKgr5T" class="btn btn-white" href="https://weixin110.qq.com/cgi-bin/mmspamsupport-bin/newredirectconfirmcgi?click=d494e94c883b2690e9f83210b8712fa1&amp;bankey=2ad5d6adf1da74ec2bf1ac8400c6afe6&amp;midpagecode=67377a2adb44e17c1b0adb24b5cf2bd1a0c1e80c792d5706e89ee5bb4760ce9c681221c808434b629329f90449477b484b354782ee89f961c463e75b2d9eab6442abc9c1330992252b49b706d1a8a9c9&amp;bancode=7f1a64c076a7d0fb92e9c79996d460c74eedaa891dc04282450db621214375a551fea0902c450609aeb4f5ad547e45bc3082b312c8e382d3b4d4b378b16d5d25e8be00eaa2a8ed54da7b3bf124ab7dde4a8fa9cdfb1e8e60a498e80a9739e62f481f6e013e9e17f3bbd15fb064eade2c#wechat_redirect" rel="noopener" target="_blank"><!--pnid:5weuKu4QxDJBAp3ngj8cnU-->下载安装</a>
+        <a data-page-node-id="yvZBqrT94C44GsKX455Uy3" class="btn btn-outline" href="https://play.google.com/store/apps/details?id=com.ldlywt.note" rel="noopener" target="_blank"><!--pnid:KBSua04K81PS0cGeAJeNEj-->Google Play 下载</a>
+        <a data-page-node-id="LG3tquvEVgi4ZabKmGY3OM" class="btn btn-outline" href="https://github.com/ldlywt/IdeaMemo/releases/latest" rel="noopener" target="_blank"><!--pnid:Hmo2xYA5KJv53ybzH7J36i-->GitHub Releases</a>
+      </div>
+      <div data-page-node-id="aDA6l0c6wBgaMLEmWaTZTY" class="cta-note"><!--pnid:nEhMoGwDTi2sLwkUH0KAJs-->OPEN SOURCE · GPL v3.0 · MADE WITH JETPACK COMPOSE</div>
+    </div>
+  </div>
+</section>
+
+<footer data-page-node-id="PScEHNDKmLFw0msPS1WCuy" class="footer">
+  <div data-page-node-id="UJrNH8Gr7HmO35UrWan3V8" class="wrap footer-inner">
+    <div data-page-node-id="DHcumMBzE9Jq4l3ITXMLk7" class="stack"><!--pnid:vIkDODVdnUKZaIGoMRz1lU-->IdeaMemo 以 GNU GPL v3.0 开源，由 Kotlin + Jetpack Compose 构建，搭配 Room、DataStore、Hilt、Coil、Markwon、Ktor、SaltUI 等开源项目。</div>
+    <div data-page-node-id="I0N3XVGpTxll1SnU0D7uUJ"><a data-page-node-id="kqUf0BRJMSwzZyEiRt4jDV" href="https://github.com/ldlywt/IdeaMemo" rel="noopener" target="_blank"><!--pnid:6RaI6CFYqZ4NZFI2r39ILN-->GitHub</a><!--pnid:QxJtRouWUL9We4Ug8rMPf9--> · <a data-page-node-id="q16TiEnqIseuHSyHaULtHG" href="https://github.com/ldlywt/IdeaMemo/blob/master/README-CN.md" rel="noopener" target="_blank"><!--pnid:nGeUGXW02AYvRL9XK83nyM-->使用说明</a></div>
+  </div>
+</footer>
+
+<script data-page-node-id="jLr0dpHG416VmvYiuLAZkP" data-pnid-children="mGmOLuEW8LMofG4QstJB2b">
+(function () {
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+  var stats = document.querySelectorAll('.stat .num');
+  function animate(el) {
+    var target = parseFloat(el.getAttribute('data-count'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    var start = null, dur = 1100;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { animate(e.target); io2.unobserve(e.target); }
+      });
+    }, { threshold: 0.5 });
+    stats.forEach(function (el) { io2.observe(el); });
+  } else {
+    stats.forEach(animate);
+  }
+})();
+</script>
+</body>
+</html>
