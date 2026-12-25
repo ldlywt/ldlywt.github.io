@@ -4,6 +4,9 @@ source "https://rubygems.org"
 
 gem "jekyll-theme-chirpy", "~> 6.3", ">= 6.3.1"
 
+# Ruby 3.4 removed bigdecimal from default gems; liquid/jekyll require it at runtime
+gem "bigdecimal"
+
 group :test do
   gem "html-proofer", "~> 4.4"
 end
