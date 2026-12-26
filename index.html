@@ -100,6 +100,13 @@ h1 .hl{color:var(--accent)}
 /* showcase */
 .showcase{padding:6px 0 8px}
 .showcase img{display:block;width:100%;height:auto;border-radius:26px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.promo-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:860px){.promo-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.promo-grid{grid-template-columns:repeat(2,1fr)}}
+.promo-grid figure{margin:0}
+.promo-grid button{display:block;width:100%;padding:0;border:0;background:none;border-radius:18px}
+.promo-grid img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(16,60,40,.12)}
+.promo-grid figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:9px}
 
 /* sections */
 section{padding:52px 0}
@@ -254,10 +261,24 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
 </header>
 
 <div class="wrap showcase">
-  <img src="image/hero-showcase.jpg" alt="IdeaMemo feature overview: notes, AI dashboard, note detail, markdown editor, statistics, settings and data management" data-i18n-alt="showcaseAlt" width="2520" height="940">
+  <img src="image/promo/9faea46ad071.jpg" data-src-en="image/promo/9faea46ad071.jpg" data-src-zh="image/promo/9171c772722e.jpg" alt="IdeaMemo feature overview: home, note detail, Markdown editing, AI assistant, settings, statistics and data management" data-i18n-alt="showcaseAlt" width="2400" height="1600">
 </div>
 
 <main class="wrap">
+
+<section id="promo">
+  <div class="sec-head">
+    <h2 data-i18n="promoH2">Five highlights, one glance each</h2>
+    <p data-i18n="promoP">The same promo set in English and Chinese — switch the language at the top and every image follows. Tap any image to enlarge.</p>
+  </div>
+  <div class="promo-grid" id="promoGrid">
+    <figure><button type="button" data-full-en="image/promo/c1ffc20ba065.jpg" data-full-zh="image/promo/aee0441d2a7a.jpg"><img src="image/promo/c1ffc20ba065.jpg" data-src-en="image/promo/c1ffc20ba065.jpg" data-src-zh="image/promo/aee0441d2a7a.jpg" alt="Capture in a tap" data-i18n-alt="promo1Alt" loading="lazy" width="1242" height="2208"></button><figcaption data-i18n="promo1">Capture in a tap</figcaption></figure>
+    <figure><button type="button" data-full-en="image/promo/8c5b17d23e56.jpg" data-full-zh="image/promo/d2d0272aa485.jpg"><img src="image/promo/8c5b17d23e56.jpg" data-src-en="image/promo/8c5b17d23e56.jpg" data-src-zh="image/promo/d2d0272aa485.jpg" alt="Markdown editing" data-i18n-alt="promo2Alt" loading="lazy" width="1242" height="2208"></button><figcaption data-i18n="promo2">Markdown editing</figcaption></figure>
+    <figure><button type="button" data-full-en="image/promo/35909e40f9bd.jpg" data-full-zh="image/promo/a233b92edc01.jpg"><img src="image/promo/35909e40f9bd.jpg" data-src-en="image/promo/35909e40f9bd.jpg" data-src-zh="image/promo/a233b92edc01.jpg" alt="AI assistant" data-i18n-alt="promo3Alt" loading="lazy" width="1242" height="2208"></button><figcaption data-i18n="promo3">AI assistant</figcaption></figure>
+    <figure><button type="button" data-full-en="image/promo/d0619a03acb3.jpg" data-full-zh="image/promo/81d97bb5dd6d.jpg"><img src="image/promo/d0619a03acb3.jpg" data-src-en="image/promo/d0619a03acb3.jpg" data-src-zh="image/promo/81d97bb5dd6d.jpg" alt="Statistics &amp; heatmap" data-i18n-alt="promo4Alt" loading="lazy" width="1242" height="2208"></button><figcaption data-i18n="promo4">Statistics &amp; heatmap</figcaption></figure>
+    <figure><button type="button" data-full-en="image/promo/af8262fab998.jpg" data-full-zh="image/promo/bcf177d9bfe9.jpg"><img src="image/promo/af8262fab998.jpg" data-src-en="image/promo/af8262fab998.jpg" data-src-zh="image/promo/bcf177d9bfe9.jpg" alt="Local-first data" data-i18n-alt="promo5Alt" loading="lazy" width="1242" height="2208"></button><figcaption data-i18n="promo5">Local-first data</figcaption></figure>
+  </div>
+</section>
 
 <section id="features">
   <div class="sec-head">
@@ -368,13 +389,13 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
     </div>
   </div>
   <div class="shots" id="shotsGrid" tabindex="0" aria-label="App screenshots, scroll horizontally" data-i18n-aria="shotsAria">
-    <figure class="shot"><button type="button" data-full="image/1.jpg"><img src="image/1.jpg" alt="Note cards and Markdown" data-i18n-alt="shot1Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot1">Note cards &amp; Markdown</figcaption></figure>
-    <figure class="shot"><button type="button" data-full="image/4.jpg"><img src="image/4.jpg" alt="AI smart dashboard" data-i18n-alt="shot2Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot2">AI smart dashboard</figcaption></figure>
-    <figure class="shot"><button type="button" data-full="image/2.jpg"><img src="image/2.jpg" alt="Note detail and reading view" data-i18n-alt="shot3Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot3">Note detail &amp; reading view</figcaption></figure>
-    <figure class="shot"><button type="button" data-full="image/6.jpg"><img src="image/6.jpg" alt="Statistics and trends" data-i18n-alt="shot4Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot4">Statistics &amp; trends</figcaption></figure>
-    <figure class="shot"><button type="button" data-full="image/3.jpg"><img src="image/3.jpg" alt="Markdown editor and image wall" data-i18n-alt="shot5Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot5">Markdown editor &amp; image wall</figcaption></figure>
-    <figure class="shot"><button type="button" data-full="image/7.jpg"><img src="image/7.jpg" alt="Import, export, WebDAV and S3 sync" data-i18n-alt="shot6Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot6">Import/export · WebDAV · S3 sync</figcaption></figure>
-    <figure class="shot"><button type="button" data-full="image/5.jpg"><img src="image/5.jpg" alt="Settings, floating memo and themes" data-i18n-alt="shot7Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot7">Settings · floating memo</figcaption></figure>
+    <figure class="shot"><button type="button" data-full="image/promo/cc08d41e0dcd.jpg"><img src="image/promo/cc08d41e0dcd.jpg" alt="Home" data-i18n-alt="shot1Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot1">Home</figcaption></figure>
+    <figure class="shot"><button type="button" data-full="image/promo/62bcb47f8160.jpg"><img src="image/promo/62bcb47f8160.jpg" alt="Note detail" data-i18n-alt="shot2Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot2">Note detail</figcaption></figure>
+    <figure class="shot"><button type="button" data-full="image/promo/8b852a6306a1.jpg"><img src="image/promo/8b852a6306a1.jpg" alt="Markdown editing" data-i18n-alt="shot3Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot3">Markdown editing</figcaption></figure>
+    <figure class="shot"><button type="button" data-full="image/promo/69b00230a147.jpg"><img src="image/promo/69b00230a147.jpg" alt="AI assistant" data-i18n-alt="shot4Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot4">AI assistant</figcaption></figure>
+    <figure class="shot"><button type="button" data-full="image/promo/c1b5e34a19dc.jpg"><img src="image/promo/c1b5e34a19dc.jpg" alt="Settings" data-i18n-alt="shot5Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot5">Settings</figcaption></figure>
+    <figure class="shot"><button type="button" data-full="image/promo/fa629c38d410.jpg"><img src="image/promo/fa629c38d410.jpg" alt="Statistics" data-i18n-alt="shot6Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot6">Statistics</figcaption></figure>
+    <figure class="shot"><button type="button" data-full="image/promo/69976684b983.jpg"><img src="image/promo/69976684b983.jpg" alt="Data management" data-i18n-alt="shot7Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot7">Data management</figcaption></figure>
   </div>
   <div class="shots-dots" id="shotsDots" aria-hidden="true"></div>
 </section>
@@ -468,7 +489,7 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
 </footer>
 
 <dialog id="lightbox" aria-label="Screenshot enlarged" data-i18n-aria="lightboxAria">
-  <img id="lightboxImg" src="image/1.jpg" alt="IdeaMemo screenshot">
+  <img id="lightboxImg" src="image/promo/cc08d41e0dcd.jpg" alt="IdeaMemo screenshot">
   <form method="dialog"><button type="submit" data-i18n="lightboxClose">Close</button></form>
 </dialog>
 
@@ -489,7 +510,9 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
     phoneHint:"↑ 可交互的界面演示：点标签筛选、切换瀑布、写一条试试",
     phoneAria:"IdeaMemo 界面演示",composerPlaceholder:"✍ 发消息或记下想法…",
     composerAria:"写一条演示笔记",composerSendAria:"发送",
-    showcaseAlt:"IdeaMemo 全功能界面总览：笔记卡片、AI 仪表盘、笔记详情、Markdown 编辑、统计、设置与数据管理",
+    showcaseAlt:"IdeaMemo 全功能总览：首页、笔记详情、Markdown 编辑、AI 助手、设置、统计与数据管理",
+    promoH2:"五大亮点，一图一卖点",promoP:"同一套推广图，中英文一一对应——点右上角切换语言，所有图片同步切换。点任意一张可放大查看。",
+    promo1:"灵感随手记",promo1Alt:"灵感来了，随手就记下",promo2:"Markdown 编辑",promo2Alt:"所见即所得，不露源码",promo3:"AI 助手",promo3Alt:"让 AI 帮你回顾这一周",promo4:"统计与热力图",promo4Alt:"看见自己的坚持",promo5:"本地优先",promo5Alt:"数据在自己手里",
     featH2:"记录、整理、回顾，一气呵成",
     featP:"没有复杂的笔记本层级。一条想法一张卡片，用 #标签 把它们串起来；顶部「笔记 / AI」分段切换，内容区再无遮挡。",
     c1h:"卡片笔记",c1p:"图文混排，支持可选笔记标题，正文以 Markdown 渲染。图片点开可双指缩放、拖动查看。",
@@ -516,13 +539,13 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
     aiNote:"示例文案，仅用于演示界面；真实总结由 DeepSeek 基于你的笔记生成。",
     shotsH2:"真实界面，一眼看清",shotsP:"以下为 App 实际截图，左右滑动浏览，点任意一张可放大查看。",
     shotsPrevAria:"上一组截图",shotsNextAria:"下一组截图",shotsAria:"App 截图，可横向滚动",
-    shot1:"笔记卡片与 Markdown",shot1Alt:"笔记卡片与 Markdown",
-    shot2:"AI 智能仪表盘",shot2Alt:"AI 智能仪表盘",
-    shot3:"笔记详情 · 阅读视图",shot3Alt:"笔记详情与阅读视图",
-    shot4:"数据统计与趋势",shot4Alt:"数据统计与趋势",
-    shot5:"Markdown 编辑 · 图片墙",shot5Alt:"Markdown 编辑与图片墙",
-    shot6:"导入导出 · WebDAV · S3 同步",shot6Alt:"导入导出、WebDAV 与 S3 同步",
-    shot7:"设置 · 悬浮速记与主题",shot7Alt:"设置、悬浮速记与主题",
+    shot1:"首页",shot1Alt:"首页卡片笔记",
+    shot2:"笔记详情",shot2Alt:"笔记详情",
+    shot3:"Markdown 编辑",shot3Alt:"Markdown 编辑",
+    shot4:"AI 助手",shot4Alt:"AI 智能仪表盘",
+    shot5:"设置",shot5Alt:"设置：悬浮速记球与生物识别",
+    shot6:"统计",shot6Alt:"数据统计与趋势",
+    shot7:"数据管理",shot7Alt:"导入导出、WebDAV 与 S3 同步",
     privH2:"你的笔记，只属于你",
     privP:"默认全部保存在本地数据库，几乎不申请任何权限。备份与同步，也都走你自己的渠道。",
     persH3:"🎨 个性化与界面",theme1:"默认",theme2:"暗夜萤光",theme3:"深海极光",theme4:"柔雾晨光",
@@ -763,6 +786,13 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
     if(dlg.showModal)dlg.showModal();
   });
   dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+  document.getElementById("promoGrid").addEventListener("click",function(e){
+    var b=e.target.closest("[data-full-en]");if(!b)return;
+    dlgImg.src=(lang==="zh"?b.getAttribute("data-full-zh"):b.getAttribute("data-full-en"));
+    var img=b.querySelector("img");
+    dlgImg.alt=img?img.alt:"";
+    if(dlg.showModal)dlg.showModal();
+  });
 
   /* theme colors: the app's 6 accent colors */
   var COLORS=[
@@ -806,6 +836,9 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
     });
     attrItems.forEach(function(it){
       it.el.setAttribute(it.attr,(lang==="zh"&&ZH[it.key]!=null)?ZH[it.key]:it.en);
+    });
+    document.querySelectorAll("[data-src-en]").forEach(function(img){
+      img.src=(lang==="zh"?img.getAttribute("data-src-zh"):img.getAttribute("data-src-en"));
     });
     langBtn.textContent=(lang==="zh"?"EN":"中文");
     langBtn.setAttribute("aria-label",lang==="zh"?"Switch to English":"切换到中文");
