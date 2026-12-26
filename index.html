@@ -9,14 +9,14 @@
 <meta name="description" content="IdeaMemo is a privacy-first, lightweight Android card-notes app built with Jetpack Compose: organize ideas with #tags, capture text, photos, voice and Markdown, and keep your data on your own device by default.">
 <style>
 :root{
-  --accent:#0d9d6e; --accent-soft:#dcf5ea; --accent-ink:#0b7a55;
-  --bg:#f4f8f6; --surface:#ffffff; --surface-2:#edf3f0;
-  --ink:#14201a; --muted:#5c6d64; --line:#e0eae4;
-  --shadow:0 18px 44px rgba(16,80,55,.13);
+  --accent:#e0651a; --accent-soft:#ffe3cb; --accent-ink:#b34e0e;
+  --bg:#fff3e6; --surface:#fffdf9; --surface-2:#fdeedb;
+  --ink:#3f2410; --muted:#7d5c42; --line:#f2ddc6;
+  --shadow:0 18px 44px rgba(146,74,20,.15);
   --radius:20px;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0c1310;--surface:#151f1a;--surface-2:#1c2a23;--ink:#ecf4ef;--muted:#9db3a8;--line:#25362d;--accent-soft:#123527;--accent-ink:#5fd3a5;--shadow:0 18px 44px rgba(0,0,0,.45)}
+  :root{--bg:#1e1209;--surface:#2b1a0e;--surface-2:#3a2412;--ink:#f9ead9;--muted:#cda887;--line:#4a2f18;--accent-soft:#472a10;--accent-ink:#ffa25e;--shadow:0 18px 44px rgba(0,0,0,.45)}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -84,7 +84,7 @@ h1 .hl{color:var(--accent)}
 .note .pic{height:104px;border-radius:12px;margin-top:11px;position:relative;overflow:hidden}
 .pic.desk{background:linear-gradient(160deg,#f3d9ae,#d9a05f 55%,#a96f35)}
 .pic.city{background:linear-gradient(180deg,#12264d,#2a4a7f 60%,#0d1830)}
-.pic.mtn{background:linear-gradient(180deg,#bfe0f5,#6fa8cf 55%,#2e6b4f)}
+.pic.mtn{background:linear-gradient(180deg,#fde3bb,#f2a65a 55%,#b85c1e)}
 .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:radial-gradient(60% 120% at 20% 100%,rgba(255,255,255,.5),transparent 60%),radial-gradient(50% 110% at 80% 100%,rgba(0,0,0,.28),transparent 60%)}
 .voice{display:flex;align-items:center;gap:10px;background:var(--accent-soft);border-radius:12px;padding:9px 12px;margin-top:11px;font-size:13px;color:var(--accent-ink);font-weight:600}
 .voice .play{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:11px;flex:none;border:0;min-height:28px}
@@ -105,7 +105,7 @@ h1 .hl{color:var(--accent)}
 @media(max-width:560px){.promo-grid{grid-template-columns:repeat(2,1fr)}}
 .promo-grid figure{margin:0}
 .promo-grid button{display:block;width:100%;padding:0;border:0;background:none;border-radius:18px}
-.promo-grid img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(16,60,40,.12)}
+.promo-grid img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(146,74,20,.14)}
 .promo-grid figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:9px}
 
 /* sections */
@@ -162,16 +162,16 @@ section{padding:52px 0}
 .shots::-webkit-scrollbar{display:none}
 .shot{margin:0;flex:0 0 min(205px,58vw);scroll-snap-align:start}
 .shot button{display:block;width:100%;padding:0;border:0;background:none;border-radius:22px}
-.shot img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(16,60,40,.12)}
+.shot img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(146,74,20,.14)}
 .shot figcaption{text-align:center;color:var(--muted);font-size:13.5px;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shots-dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
 .shots-dots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .2s,background .2s}
 .shots-dots i.on{width:22px;background:var(--accent)}
 dialog#lightbox{border:0;padding:0;background:transparent;max-width:min(420px,92vw)}
-dialog#lightbox::backdrop{background:rgba(8,16,12,.72)}
+dialog#lightbox::backdrop{background:rgba(28,15,5,.72)}
 dialog#lightbox img{display:block;width:100%;height:auto;border-radius:24px}
 dialog#lightbox form{margin-top:12px;text-align:center}
-dialog#lightbox button{background:#fff;color:#14201a;border:0;border-radius:999px;padding:9px 22px;font-weight:700}
+dialog#lightbox button{background:#fff;color:#3f2410;border:0;border-radius:999px;padding:9px 22px;font-weight:700}
 
 /* rows */
 .rows{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -194,7 +194,7 @@ dialog#lightbox button{background:#fff;color:#14201a;border:0;border-radius:999p
 .tech-strip p{color:var(--muted);font-size:14.5px;margin:0 0 15px}
 
 /* download */
-.dl{background:var(--accent);color:#fff;border-radius:28px;padding:48px 30px;text-align:center}
+.dl{background:color-mix(in srgb,var(--accent) 86%,#3a1c05);color:#fff;border-radius:28px;padding:48px 30px;text-align:center}
 .dl h2{font-size:clamp(26px,4.4vw,38px);margin:0 0 10px;letter-spacing:-.02em}
 .dl p{opacity:.9;margin:0 auto 26px;max-width:34em}
 .dl .cta-row{justify-content:center}
@@ -409,7 +409,7 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
     <div class="row-card">
       <h3 data-i18n="persH3">🎨 Personalization &amp; interface</h3>
       <div class="themes">
-        <span class="theme-chip"><i style="background:linear-gradient(135deg,#e8f6ef,#0d9d6e)"></i><span data-i18n="theme1">Default</span></span>
+        <span class="theme-chip"><i style="background:linear-gradient(135deg,#ffe3cb,#e0651a)"></i><span data-i18n="theme1">Default</span></span>
         <span class="theme-chip"><i style="background:linear-gradient(135deg,#14181f,#c6f24e)"></i><span data-i18n="theme2">Neon Night</span></span>
         <span class="theme-chip"><i style="background:linear-gradient(135deg,#0b2447,#38bdf8)"></i><span data-i18n="theme3">Deep Sea Aurora</span></span>
         <span class="theme-chip"><i style="background:linear-gradient(135deg,#f3eafd,#a78bfa)"></i><span data-i18n="theme4">Misty Dawn</span></span>
@@ -794,20 +794,28 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
     if(dlg.showModal)dlg.showModal();
   });
 
-  /* theme colors: the app's 6 accent colors */
+  /* theme colors: the app's 6 accent colors, orange first to match the promo art.
+     Each entry: [accent, soft, ink, soft in dark mode, ink in dark mode] */
   var COLORS=[
-    ["#0d9d6e","#dcf5ea","#0b7a55"],
-    ["#0b6fe0","#e3eefc","#0a5cbd"],
-    ["#e8590c","#fdeadd","#c24a08"],
-    ["#7048e8","#e9e2fd","#5a38c9"],
-    ["#d6336c","#fbe3ee","#b02557"],
-    ["#0a9396","#dcf3f3","#077579"]
+    ["#e0651a","#ffe3cb","#b34e0e","#472a10","#ffa25e"],
+    ["#0d9d6e","#dcf5ea","#0b7a55","#123527","#5fd3a5"],
+    ["#0b6fe0","#e3eefc","#0a5cbd","#12283f","#6db3f2"],
+    ["#7048e8","#e9e2fd","#5a38c9","#2a1e4d","#b39df5"],
+    ["#d6336c","#fbe3ee","#b02557","#3f1626","#f28bb4"],
+    ["#0a9396","#dcf3f3","#077579","#0d2f30","#4fc6c9"]
   ];
   var COLOR_NAMES={
-    en:["Forest Green","Ocean Blue","Vivid Orange","Elegant Purple","Rose Pink","Teal"],
-    zh:["森林绿","海洋蓝","活力橙","优雅紫","玫瑰粉","青碧色"]
+    en:["Vivid Orange","Forest Green","Ocean Blue","Elegant Purple","Rose Pink","Teal"],
+    zh:["活力橙","森林绿","海洋蓝","优雅紫","玫瑰粉","青碧色"]
   };
-  var sw=document.getElementById("swatches"),selColor=0;
+  var sw=document.getElementById("swatches"),selColor=0,colorPicked=false;
+  var darkQuery=window.matchMedia("(prefers-color-scheme: dark)");
+  function applyColor(){
+    var c=COLORS[selColor],r=document.documentElement.style,dark=darkQuery.matches;
+    r.setProperty("--accent",c[0]);
+    r.setProperty("--accent-soft",dark?c[3]:c[1]);
+    r.setProperty("--accent-ink",dark?c[4]:c[2]);
+  }
   function renderSwatches(){
     sw.innerHTML=COLORS.map(function(c,i){
       var name=COLOR_NAMES[lang][i];
@@ -817,10 +825,12 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
   }
   sw.addEventListener("click",function(e){
     var b=e.target.closest("[data-i]");if(!b)return;
-    selColor=+b.getAttribute("data-i");
-    var c=COLORS[selColor],r=document.documentElement.style;
-    r.setProperty("--accent",c[0]);r.setProperty("--accent-soft",c[1]);r.setProperty("--accent-ink",c[2]);
+    selColor=+b.getAttribute("data-i");colorPicked=true;
+    applyColor();
     renderSwatches();
+  });
+  if(darkQuery.addEventListener)darkQuery.addEventListener("change",function(){
+    if(colorPicked)applyColor();
   });
 
   /* ---------- language switching (English by default) ---------- */
