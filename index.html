@@ -193,6 +193,13 @@ dialog#lightbox button{background:#fff;color:#3f2410;border:0;border-radius:999p
 .tech-strip h3{margin:0 0 8px;font-size:17.5px}
 .tech-strip p{color:var(--muted);font-size:14.5px;margin:0 0 15px}
 
+.dev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:980px){.dev-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.dev-grid{grid-template-columns:1fr}}
+.dev-grid .card{padding:20px}
+.dev-grid .card .ic{font-size:20px}
+.dev-note{display:inline-block;background:var(--accent-soft);color:var(--accent-ink);font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 11px;margin-bottom:14px}
+
 /* download */
 .dl{background:color-mix(in srgb,var(--accent) 86%,#3a1c05);color:#fff;border-radius:28px;padding:48px 30px;text-align:center}
 .dl h2{font-size:clamp(26px,4.4vw,38px);margin:0 0 10px;letter-spacing:-.02em}
@@ -212,7 +219,7 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
 <nav><div class="wrap nav-in">
   <a class="brand" href="./"><i>✎</i>IdeaMemo</a>
   <div class="nav-links">
-    <a href="#features" data-i18n="navFeatures">Features</a><a href="#ai" data-i18n="navAi">AI Assistant</a><a href="#shots" data-i18n="navShots">Screenshots</a><a href="#privacy" data-i18n="navPrivacy">Privacy &amp; Sync</a>
+    <a href="#whats-new" data-i18n="navNew">What’s new</a><a href="#features" data-i18n="navFeatures">Features</a><a href="#ai" data-i18n="navAi">AI Assistant</a><a href="#shots" data-i18n="navShots">Screenshots</a><a href="#privacy" data-i18n="navPrivacy">Privacy &amp; Sync</a>
     <a href="https://github.com/ldlywt/IdeaMemo" target="_blank" rel="noopener">GitHub</a>
     <button type="button" class="lang-btn" id="langBtn" aria-label="Switch to Chinese">中文</button>
     <a class="nav-cta" href="#download" data-i18n="navDownload">Download</a>
@@ -221,9 +228,9 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
 
 <header class="wrap hero">
   <div>
-    <span class="pill" data-i18n="heroPill">★ GitHub <b>1.2k stars</b> · Latest v3.4.0 · Open source GPL v3.0</span>
+    <span class="pill" data-i18n="heroPill">★ GitHub <b>1.2k stars</b> · Latest v4.0.0 · Open source GPL v3.0</span>
     <h1 data-i18n="heroH1">Every idea,<br><span class="hl">captured in a tap.</span></h1>
-    <p class="lede" data-i18n="heroLede">IdeaMemo is a <b>privacy-first</b>, lightweight card-notes app that organizes your thoughts with <b>#tags</b>. Text, photos, voice and Markdown — your data stays on your own device by default.</p>
+    <p class="lede" data-i18n="heroLede">IdeaMemo is a <b>privacy-first</b>, lightweight card-notes app that organizes your thoughts with <b>#tags</b>. Chat-style capture, text, photos, voice and Markdown, plus AI that helps you look back — your data stays on your own device by default.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.ldlywt.note" target="_blank" rel="noopener">▶<span><small data-i18n="heroPlaySmall">Get it on Google Play</small><span data-i18n="heroPlay">Free download</span></span></a>
       <a class="btn btn-ghost" href="https://github.com/ldlywt/IdeaMemo/releases/latest" target="_blank" rel="noopener">⬇<span><small>GitHub Releases</small><span data-i18n="heroApk">Download APK</span></span></a>
@@ -240,7 +247,7 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
   <div class="phone-zone">
     <div>
     <div class="phone" aria-label="IdeaMemo interface demo" data-i18n-aria="phoneAria">
-      <div class="seg"><div class="seg-in"><button type="button" class="on" data-i18n="phoneNotes">Notes</button><button type="button" id="segAi">AI</button></div></div>
+      <div class="seg"><div class="seg-in"><button type="button" class="on" data-i18n="phoneNotes">Chat</button><button type="button" data-i18n="phoneListSeg">List</button><button type="button" id="segAi">AI</button></div></div>
       <div class="viewrow">
         <button class="t2 on" id="tabList" style="font-size:24px" data-i18n="phoneList">List</button>
         <button class="t2" id="tabWater" data-i18n="phoneGallery">Gallery</button>
@@ -262,7 +269,7 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
 </header>
 
 <div class="wrap showcase">
-  <img src="image/promo/9faea46ad071.jpg" data-src-en="image/promo/9faea46ad071.jpg" data-src-zh="image/promo/9171c772722e.jpg" alt="IdeaMemo feature overview: home, note detail, Markdown editing, AI assistant, settings, statistics and data management" data-i18n-alt="showcaseAlt" width="2400" height="1600">
+  <img src="image/promo/9faea46ad071.jpg" data-src-en="image/promo/9faea46ad071.jpg" data-src-zh="image/promo/9171c772722e.jpg" alt="IdeaMemo feature overview: home, note detail, Markdown editing, AI assistant, settings, insights and data management" data-i18n-alt="showcaseAlt" width="2400" height="1600">
 </div>
 
 <main class="wrap">
@@ -276,7 +283,7 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
     <figure><button type="button" data-full-en="image/promo/c1ffc20ba065.jpg" data-full-zh="image/promo/aee0441d2a7a.jpg"><img src="image/promo/c1ffc20ba065.jpg" data-src-en="image/promo/c1ffc20ba065.jpg" data-src-zh="image/promo/aee0441d2a7a.jpg" alt="Capture in a tap" data-i18n-alt="promo1Alt" loading="lazy" width="1242" height="2208"></button><figcaption data-i18n="promo1">Capture in a tap</figcaption></figure>
     <figure><button type="button" data-full-en="image/promo/8c5b17d23e56.jpg" data-full-zh="image/promo/d2d0272aa485.jpg"><img src="image/promo/8c5b17d23e56.jpg" data-src-en="image/promo/8c5b17d23e56.jpg" data-src-zh="image/promo/d2d0272aa485.jpg" alt="Markdown editing" data-i18n-alt="promo2Alt" loading="lazy" width="1242" height="2208"></button><figcaption data-i18n="promo2">Markdown editing</figcaption></figure>
     <figure><button type="button" data-full-en="image/promo/35909e40f9bd.jpg" data-full-zh="image/promo/a233b92edc01.jpg"><img src="image/promo/35909e40f9bd.jpg" data-src-en="image/promo/35909e40f9bd.jpg" data-src-zh="image/promo/a233b92edc01.jpg" alt="AI assistant" data-i18n-alt="promo3Alt" loading="lazy" width="1242" height="2208"></button><figcaption data-i18n="promo3">AI assistant</figcaption></figure>
-    <figure><button type="button" data-full-en="image/promo/d0619a03acb3.jpg" data-full-zh="image/promo/81d97bb5dd6d.jpg"><img src="image/promo/d0619a03acb3.jpg" data-src-en="image/promo/d0619a03acb3.jpg" data-src-zh="image/promo/81d97bb5dd6d.jpg" alt="Statistics &amp; heatmap" data-i18n-alt="promo4Alt" loading="lazy" width="1242" height="2208"></button><figcaption data-i18n="promo4">Statistics &amp; heatmap</figcaption></figure>
+    <figure><button type="button" data-full-en="image/promo/d0619a03acb3.jpg" data-full-zh="image/promo/81d97bb5dd6d.jpg"><img src="image/promo/d0619a03acb3.jpg" data-src-en="image/promo/d0619a03acb3.jpg" data-src-zh="image/promo/81d97bb5dd6d.jpg" alt="Insights &amp; heatmap" data-i18n-alt="promo4Alt" loading="lazy" width="1242" height="2208"></button><figcaption data-i18n="promo4">Insights &amp; heatmap</figcaption></figure>
     <figure><button type="button" data-full-en="image/promo/af8262fab998.jpg" data-full-zh="image/promo/bcf177d9bfe9.jpg"><img src="image/promo/af8262fab998.jpg" data-src-en="image/promo/af8262fab998.jpg" data-src-zh="image/promo/bcf177d9bfe9.jpg" alt="Local-first data" data-i18n-alt="promo5Alt" loading="lazy" width="1242" height="2208"></button><figcaption data-i18n="promo5">Local-first data</figcaption></figure>
   </div>
 </section>
@@ -284,18 +291,18 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
 <section id="features">
   <div class="sec-head">
     <h2 data-i18n="featH2">Capture, organize, revisit — all in one flow</h2>
-    <p data-i18n="featP">No complicated notebook hierarchy. One idea, one card, connected by #tags. A Notes / AI toggle at the top keeps the content area clean.</p>
+    <p data-i18n="featP">No complicated notebook hierarchy. One idea, one card, connected by #tags. A Chat / List / AI tab bar at the top keeps capture, browsing and AI one tap apart.</p>
   </div>
   <div class="bento">
     <article class="card">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
-      <h3 data-i18n="c1h">Card notes</h3>
-      <p data-i18n="c1p">Mix text and images, add an optional title, and render the body as Markdown. Tap an image to pinch-zoom and pan.</p>
+      <h3 data-i18n="c1h">Chat-style home &amp; card notes</h3>
+      <p data-i18n="c1p">Chat / List / AI tabs with message bubbles and a bottom composer; images attach above the composer and send together with text. Cards still support optional titles, mixed text and images, and rendered Markdown.</p>
     </article>
     <article class="card">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9v6M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></div>
       <h3 data-i18n="c2h">#Tag system</h3>
-      <p data-i18n="c2p">A dedicated tags page, a tappable tag row on Home, and a tag cloud in the sidebar. Set a default tag; sort by recent use or pinyin.</p>
+      <p data-i18n="c2p">A dedicated tags page, a tappable tag row on Home, and a tag cloud in the sidebar. Set a default tag, sort by recent use or pinyin, and duplicate same-name tags merge automatically.</p>
     </article>
     <article class="card">
       <div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></div>
@@ -332,8 +339,8 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
     </article>
     <article class="card">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
-      <h3 data-i18n="c9h">Statistics</h3>
-      <p data-i18n="c9p">Switch between this month, this year and all time: new notes, active days, total tags, this week’s activity, a 6-week trend and top tags.</p>
+      <h3 data-i18n="c9h">Insights page</h3>
+      <p data-i18n="c9p">Statistics redesigned as Insights: record profile, narrative cards, trends, a 26-week heatmap, tag word cloud, composition, time-of-day distribution and personal records — by month, year or all time.</p>
     </article>
     <article class="card">
       <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></div>
@@ -351,16 +358,16 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
 <section id="ai">
   <div class="ai-panel">
     <div>
-      <span class="badge">IdeaMemo Pro / Plus · DeepSeek</span>
+      <span class="badge" data-i18n="aiBadge">Kindling Plan · Zhipu GLM free key / DeepSeek</span>
       <h2 data-i18n="aiH2">An AI assistant that<br>helps you look back</h2>
-      <p data-i18n="aiP">One tap at the top switches to the AI page: a smart dashboard, chat Q&amp;A, note summaries and tag optimization — all built around your own notes.</p>
+      <p data-i18n="aiP">The AI tab is a hub of entry cards — chat, weekly summary, Q&amp;A sorting, AI Insights, a letter to your past-year self and more — all built around your own notes. Without a key, you are guided to AI setup first.</p>
       <ul>
-        <li data-i18n="aiLi1"><b>Smart dashboard</b><span> — This week’s notes, existing tags and pending items at a glance; AI insights flag recording trends and untagged notes, with one-tap monthly reviews, weekly summaries, to-do roundups and tag cleanup.</span></li>
-        <li data-i18n="aiLi2"><b>AI chat</b><span> — Ask questions like in a chat; answers draw only on notes in the selected range. Chat history stays on your device — continue, start fresh, or clear it anytime.</span></li>
-        <li data-i18n="aiLi3"><b>Note summaries</b><span> — From the last 7 days to all your notes, six time ranges generate a summary and reflections in one tap.</span></li>
-        <li data-i18n="aiLi4"><b>Tag optimization</b><span> — Generate tags for untagged notes, slim down rarely used tags, clear empty ones. Use local rules (no API key needed) or DeepSeek analysis, and preview the list before applying.</span></li>
-        <li data-i18n="aiLi5"><b>Auto-tagging</b><span> — On save, a short tag is added based on the content, preferring your existing tags.</span></li>
-        <li data-i18n="aiLi6"><b>Your key stays on-device</b><span> — Never written into backups; notes in the selected range are sent only when you generate or ask. One-tap connection test included. Sponsoring activates Plus globally; without it, AI entries stay hidden.</span></li>
+        <li data-i18n="aiLi1"><b>AI hub &amp; chat</b><span> — Entry cards jump to a separate conversation list, weekly summary and Q&amp;A sorting; answers draw only on notes in the selected range, and history stays on your device.</span></li>
+        <li data-i18n="aiLi2"><b>AI Insights</b><span> — A dark-brown envelope opens into a deep report over the last 30 / 90 / 180 / 365 days: core insight, monthly timeline, recurring patterns, blind spots and a reflection question, shareable as plain text.</span></li>
+        <li data-i18n="aiLi3"><b>A letter to your past-year self</b><span> — An envelope animates while generating, then opens and unfolds into letter paper you can scroll and share as a long image with IdeaMemo branding.</span></li>
+        <li data-i18n="aiLi4"><b>More ways to look back</b><span> — Old-note reunion, monthly review, todo sorting and tag organizing, each with referenced notes you can open.</span></li>
+        <li data-i18n="aiLi5"><b>Auto-tagging</b><span> — Send an untagged note and AI adds a short tag based on the content, preferring your existing tags.</span></li>
+        <li data-i18n="aiLi6"><b>Free channel, key on-device</b><span> — Zhipu GLM with a free key as the main channel, plus bring-your-own DeepSeek key. Keys are stored only on-device and never written into backups; AI features are part of the Kindling Plan.</span></li>
       </ul>
     </div>
     <div class="ai-demo">
@@ -373,7 +380,7 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
         <button class="range" type="button" data-k="all" data-i18n="rAll">All notes</button>
       </div>
       <div class="ai-out" id="aiOut"></div>
-      <p class="ai-note" data-i18n="aiNote">Sample text for demonstration only; real summaries are generated by DeepSeek from your notes.</p>
+      <p class="ai-note" data-i18n="aiNote">Sample text for demonstration only; real results are generated by Zhipu GLM or DeepSeek from your notes.</p>
     </div>
   </div>
 </section>
@@ -395,7 +402,7 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
     <figure class="shot"><button type="button" data-full="image/promo/8b852a6306a1.jpg"><img src="image/promo/8b852a6306a1.jpg" alt="Markdown editing" data-i18n-alt="shot3Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot3">Markdown editing</figcaption></figure>
     <figure class="shot"><button type="button" data-full="image/promo/69b00230a147.jpg"><img src="image/promo/69b00230a147.jpg" alt="AI assistant" data-i18n-alt="shot4Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot4">AI assistant</figcaption></figure>
     <figure class="shot"><button type="button" data-full="image/promo/c1b5e34a19dc.jpg"><img src="image/promo/c1b5e34a19dc.jpg" alt="Settings" data-i18n-alt="shot5Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot5">Settings</figcaption></figure>
-    <figure class="shot"><button type="button" data-full="image/promo/fa629c38d410.jpg"><img src="image/promo/fa629c38d410.jpg" alt="Statistics" data-i18n-alt="shot6Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot6">Statistics</figcaption></figure>
+    <figure class="shot"><button type="button" data-full="image/promo/fa629c38d410.jpg"><img src="image/promo/fa629c38d410.jpg" alt="Insights" data-i18n-alt="shot6Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot6">Insights</figcaption></figure>
     <figure class="shot"><button type="button" data-full="image/promo/69976684b983.jpg"><img src="image/promo/69976684b983.jpg" alt="Data management" data-i18n-alt="shot7Alt" loading="lazy" width="1080" height="2400"></button><figcaption data-i18n="shot7">Data management</figcaption></figure>
   </div>
   <div class="shots-dots" id="shotsDots" aria-hidden="true"></div>
@@ -439,6 +446,7 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
         <li data-i18n="syncLi2"><b>S3 incremental sync</b> — AWS S3, Cloudflare R2, MinIO, Alibaba Cloud OSS and Tencent Cloud COS; only new or changed notes and attachments upload</li>
         <li data-i18n="syncLi3"><b>Auto backup</b> — Syncs automatically when the app exits normally (optional daily cap); cloud restore merges into local, overwriting only when the cloud copy is newer</li>
         <li data-i18n="syncLi4"><b>Cloud management</b> — View cloud statistics and wipe cloud data in one tap</li>
+        <li data-i18n="syncLi6"><b>Phone–desktop sync</b> — The same WebDAV / S3 account keeps phone and desktop notes in sync (Kindling Plan benefit)</li>
         <li data-i18n="syncLi5"><b>Local ZIP backup</b> — Complete backup including attachments, compact in size</li>
       </ul>
     </div>
@@ -448,7 +456,7 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
         <li data-i18n="ioLi1"><b>Export</b> — TXT (one file per note), Markdown (merged into one file), HTML (opens in any desktop browser)</li>
         <li data-i18n="ioLi2"><b>Import</b> — IdeaMemo / Flomo HTML ZIP, Markdown / TXT, and ShanNian Markdown ZIP. No lock-in when migrating</li>
         <li data-i18n="ioLi3"><b>LAN sharing</b> — Browse your phone notes from a computer browser on the same network</li>
-        <li data-i18n="ioLi4"><b>Share as image</b> — Turn any note into a polished share card; save photos locally</li>
+        <li data-i18n="ioLi4"><b>Share as image</b> — Turn any note into a polished share card, including advanced share posters; save photos locally</li>
         <li data-i18n="ioLi5"><b>Receive system shares</b> — Text shared from other apps imports straight into a new note</li>
       </ul>
     </div>
@@ -458,17 +466,35 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
     <p data-i18n="techP">Built with Jetpack Compose on a modern Android stack. To build it yourself: open the repo in Android Studio and run, or use <code>./gradlew :app:assembleDebug</code> (JDK 17). Forks and contributions welcome.</p>
     <div class="tech">
       <span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>Navigation Compose</span>
-      <span>Room</span><span>Paging</span><span>DataStore</span><span>Hilt</span><span>Coil</span>
+      <span>Room</span><span>DataStore</span><span>Hilt</span><span>Coil</span>
       <span>Markwon</span><span>SaltUI</span><span>Ktor</span><span>sardine-android</span>
-      <span>OkHttp</span><span>kotlinx.serialization</span><span data-i18n="techS3">Custom S3 client</span><span>Biometric</span><span>WorkManager</span>
+      <span>OkHttp</span><span>kotlinx.serialization</span><span data-i18n="techS3">Custom S3 client</span><span>Biometric</span>
     </div>
+  </div>
+</section>
+
+<section id="whats-new">
+  <div class="sec-head">
+    <span class="dev-note" data-i18n="devBadge">🚧 In development (dev branch, not yet released)</span>
+    <h2 data-i18n="devH2">What’s new — 2026-12-28</h2>
+    <p data-i18n="devP">Major updates landed in one day and are now in device testing, in sync with the README. They will ship in the next release.</p>
+  </div>
+  <div class="dev-grid">
+    <article class="card"><div class="ic">💬</div><h3 data-i18n="dev1h">Chat-style home</h3><p data-i18n="dev1p">Chat / List / AI tabs, message bubbles and a bottom composer; images send together with text, the + panel keeps only Album / Camera / Voice, and untagged notes can get an AI tag.</p></article>
+    <article class="card"><div class="ic">🤖</div><h3 data-i18n="dev2h">AI hub</h3><p data-i18n="dev2p">The AI tab is now an entry page: chat list, weekly summary, Q&amp;A sorting, AI Insights, a letter to yourself, old-note reunion, monthly review, todo sorting and tag organizing.</p></article>
+    <article class="card"><div class="ic">✉️</div><h3 data-i18n="dev3h">Letter &amp; AI Insights</h3><p data-i18n="dev3p">Envelopes animate while generating, then open and unfold — a scrollable letter shareable as a long image, and a deep Insights report shareable as text.</p></article>
+    <article class="card"><div class="ic">🔑</div><h3 data-i18n="dev4h">Free AI channel</h3><p data-i18n="dev4p">Zhipu GLM with a free key as the main channel, plus bring-your-own DeepSeek key; keys stay on-device only.</p></article>
+    <article class="card"><div class="ic">🔥</div><h3 data-i18n="dev5h">Kindling Plan</h3><p data-i18n="dev5p">Donation Support / Co-creator Plan (¥29.9, thank-you wall and data-migration help) / Share Support — any one unlocks AI, advanced share posters and desktop sync. Gray before, kindling-red after.</p></article>
+    <article class="card"><div class="ic">📊</div><h3 data-i18n="dev6h">Insights page</h3><p data-i18n="dev6p">Statistics redesigned: record profile, narrative cards, trends, 26-week heatmap, tag word cloud, composition, time-of-day distribution and personal records.</p></article>
+    <article class="card"><div class="ic">✨</div><h3 data-i18n="dev7h">Motion &amp; density</h3><p data-i18n="dev7p">36 animation touches across the app with reduced-motion fallback, and a single intermediate density tuned for 2K large screens.</p></article>
+    <article class="card"><div class="ic">🛠️</div><h3 data-i18n="dev8h">Fixes &amp; slimming</h3><p data-i18n="dev8p">Duplicate tags auto-merge, image zoom/pan and drawer jitter fixed, settings copy merged to one line; unused dependencies removed, APK expected to shrink by about 1.1–1.6 MB.</p></article>
   </div>
 </section>
 
 <section id="download">
   <div class="dl">
     <h2 data-i18n="dlH2">Start capturing your ideas</h2>
-    <p data-i18n="dlP">Free, open source and lightweight. Latest v3.4.0, requires Android 8.0 (API 26) or later — install and start writing.</p>
+    <p data-i18n="dlP">Free, open source and lightweight. Latest v4.0.0, requires Android 8.0 (API 26) or later — install and start writing.</p>
     <div class="cta-row">
       <a class="btn btn-white" href="https://play.google.com/store/apps/details?id=com.ldlywt.note" target="_blank" rel="noopener" data-i18n="dlPlay">▶ Get it on Google Play</a>
       <a class="btn btn-outline" href="https://github.com/ldlywt/IdeaMemo/releases/latest" target="_blank" rel="noopener" data-i18n="dlApk">Download APK from GitHub</a>
@@ -501,24 +527,24 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
 
   /* ---------- i18n: English is the static default; Chinese lives here ---------- */
   var ZH={
-    navFeatures:"功能",navAi:"AI 助手",navShots:"截图",navPrivacy:"隐私与同步",navDownload:"下载",
-    heroPill:"★ GitHub <b>1.2k stars</b> · 最新版 v3.4.0 · 开源 GPL v3.0",
+    navNew:"最新动态",navFeatures:"功能",navAi:"AI 助手",navShots:"截图",navPrivacy:"隐私与同步",navDownload:"下载",
+    heroPill:"★ GitHub <b>1.2k stars</b> · 最新版 v4.0.0 · 开源 GPL v3.0",
     heroH1:'任何想法，<br><span class="hl">随手记下。</span>',
-    heroLede:"IdeaMemo 是一款<b>隐私优先</b>的轻量级卡片笔记应用，以 <b>#标签</b> 组织灵感。图文、语音、Markdown 自由记录——数据默认只留在你自己的设备上。",
+    heroLede:"IdeaMemo 是一款<b>隐私优先</b>的轻量级卡片笔记应用，以 <b>#标签</b> 组织灵感。聊天式记录、图文、语音、Markdown 自由记录，还有帮你回看的 AI——数据默认只留在你自己的设备上。",
     heroPlaySmall:"在 Google Play",heroPlay:"免费下载",heroApk:"下载 APK",heroCnSmall:"APK 直链",heroCn:"中国大陆直达",
     metaAndroid:"广泛兼容",metaLangsB:"3 种语言",metaLangs:"简 / 繁 / English",
     metaPermB:"几乎零权限",metaPerm:"隐私优先",metaForks:"社区共创",
-    phoneNotes:"笔记",phoneList:"列表",phoneGallery:"瀑布",
+    phoneNotes:"聊天",phoneListSeg:"列表",phoneList:"列表",phoneGallery:"瀑布",
     phoneHint:"↑ 可交互的界面演示：点标签筛选、切换瀑布、写一条试试",
     phoneAria:"IdeaMemo 界面演示",composerPlaceholder:"✍ 发消息或记下想法…",
     composerAria:"写一条演示笔记",composerSendAria:"发送",
-    showcaseAlt:"IdeaMemo 全功能总览：首页、笔记详情、Markdown 编辑、AI 助手、设置、统计与数据管理",
+    showcaseAlt:"IdeaMemo 全功能总览：首页、笔记详情、Markdown 编辑、AI 助手、设置、洞察与数据管理",
     promoH2:"五大亮点，一图一卖点",promoP:"同一套推广图，中英文一一对应——点右上角切换语言，所有图片同步切换。点任意一张可放大查看。",
-    promo1:"灵感随手记",promo1Alt:"灵感来了，随手就记下",promo2:"Markdown 编辑",promo2Alt:"所见即所得，不露源码",promo3:"AI 助手",promo3Alt:"让 AI 帮你回顾这一周",promo4:"统计与热力图",promo4Alt:"看见自己的坚持",promo5:"本地优先",promo5Alt:"数据在自己手里",
+    promo1:"灵感随手记",promo1Alt:"灵感来了，随手就记下",promo2:"Markdown 编辑",promo2Alt:"所见即所得，不露源码",promo3:"AI 助手",promo3Alt:"让 AI 帮你回顾这一周",promo4:"洞察与热力图",promo4Alt:"看见自己的坚持",promo5:"本地优先",promo5Alt:"数据在自己手里",
     featH2:"记录、整理、回顾，一气呵成",
-    featP:"没有复杂的笔记本层级。一条想法一张卡片，用 #标签 把它们串起来；顶部「笔记 / AI」分段切换，内容区再无遮挡。",
-    c1h:"卡片笔记",c1p:"图文混排，支持可选笔记标题，正文以 Markdown 渲染。图片点开可双指缩放、拖动查看。",
-    c2h:"#标签系统",c2p:"独立标签页、首页可点标签行、侧栏标签云；可设默认标签，按最近使用或拼音排序。",
+    featP:"没有复杂的笔记本层级。一条想法一张卡片，用 #标签 把它们串起来；顶部「聊天 / 列表 / AI」三 Tab，记录、浏览与 AI 一点即达。",
+    c1h:"聊天式首页与卡片笔记",c1p:"聊天 / 列表 / AI 三 Tab，气泡流与底部输入框，图片挂在输入框上方与文字一起发；卡片仍支持可选标题、图文混排与 Markdown 渲染。",
+    c2h:"#标签系统",c2p:"独立标签页、首页可点标签行、侧栏标签云；可设默认标签，按最近使用或拼音排序，同名重复标签自动合并。",
     c3h:"语音笔记",c3p:"应用内直接录音，首页、日历、详情页统一显示录音卡片，点按即播。来不及打字时，先说下来。",
     c4h:"相册瀑布流",c4p:"小红书风格瀑布流，集中浏览带图片的笔记，照片墙一样翻看自己的生活。",
     c5h:"评论卡片",c5p:"在笔记详情页正文下方直接评论、回复自己；评论还能在首页单独展示为卡片，点击跳回原笔记。",
@@ -526,27 +552,27 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
     c7h:"日历 + 记录热力图",c7p:"贡献热力图一眼看清记录节奏，日期筛选是顺手的 iOS 滚轮样式；日历条目长按可删除、复制、分享。",
     c8h:"随机漫步 · 回望",c8p:"闲下来随机翻出一条旧笔记；「回望」按月统计记录天数、字数与最常用标签。",
     randBtn:"🎲 随机翻一条",
-    c9h:"统计分析",c9p:"本月 / 本年 / 全部切换：新增笔记、活跃天数、标签总数、本周记录、近 6 周趋势与标签分布 Top N。",
+    c9h:"洞察页",c9p:"统计页改版为洞察页：记录画像、叙事卡、记录趋势、近 26 周热力图、标签词云、记录构成、时段分布与你的纪录，支持本月 / 本年 / 全部切换。",
     c10h:"悬浮速记球",c10p:"开启后悬浮在任意应用之上，点按即可速记，不必来回切换 App；设置里随时开关。",
     c11h:"多选与回收站",c11p:"首页多选批量移入回收站；回收站可恢复、彻底删除或一键清空，误删也不怕。",
-    aiH2:"AI 助手，<br>帮你回看最近的自己",
-    aiP:"顶部一键切到 AI 页：智能仪表盘、对话问答、笔记总结与标签优化，全部围绕你自己的笔记。",
-    aiLi1:"<b>智能仪表盘</b><span> — 本周笔记、现有标签、待处理一目了然；AI 洞察提示记录趋势与待补标签，快捷生成月度回顾、每周小结、待办梳理、标签清理。</span>",
-    aiLi2:"<b>AI 对话</b><span> — 像聊天一样提问，只依据所选范围内的笔记作答；对话历史保存在本机，可继续、新建或清空。</span>",
-    aiLi3:"<b>笔记总结</b><span> — 最近 7 天到全部笔记，六档时间范围一键生成总结与思考。</span>",
-    aiLi4:"<b>标签优化</b><span> — 为无标签笔记生成标签、精简小标签、清理空标签；可用本地规则（无需 API Key）或 DeepSeek 分析，先预览清单再应用。</span>",
-    aiLi5:"<b>自动生成标签</b><span> — 保存时按内容自动添加一个不超过 4 字的标签，优先复用现有标签。</span>",
-    aiLi6:"<b>Key 只存本机</b><span> — 不写入备份，只有生成或提问时才发送所选范围的笔记；支持一键连通测试。赞助激活 Plus 后全局开放，未激活时入口自动隐藏。</span>",
+    aiBadge:"薪火计划 · 智谱免费 Key / DeepSeek",aiH2:"AI 助手，<br>帮你回看最近的自己",
+    aiP:"AI 页是功能入口页：对话、总结本周、提问梳理、AI 洞察、写给过去一年自己的一封信等，全部围绕你自己的笔记；未配置 Key 时先引导配置。",
+    aiLi1:"<b>AI 入口与对话</b><span> — 入口卡片跳转独立对话列表、总结本周与提问梳理；只依据所选范围内的笔记作答，对话历史保存在本机。</span>",
+    aiLi2:"<b>AI 洞察</b><span> — 深棕信封开启，按近 30 天 / 90 天 / 半年 / 一年生成深度报告：核心洞察、按月时间线、重复模式、盲区与反思问题，可系统分享文字。</span>",
+    aiLi3:"<b>写给过去一年自己的一封信</b><span> — 信封生成动画，生成完封口翻开、信纸展开，可上下滑动并分享带 IdeaMemo 标志的长图。</span>",
+    aiLi4:"<b>更多回顾方式</b><span> — 旧笔记重逢、本月回顾、待办梳理与标签整理，引用笔记可点开原文。</span>",
+    aiLi5:"<b>自动生成标签</b><span> — 发送无标签笔记时按内容自动生成标签，优先复用现有标签。</span>",
+    aiLi6:"<b>免费通道，Key 只存本机</b><span> — 智谱 GLM 免费 Key 为主通道，保留 DeepSeek 自备 Key；Key 只存本机、不写入备份。AI 功能属于薪火计划权益。</span>",
     r7d:"最近 7 天",r1m:"最近 1 个月",r3m:"最近 3 个月",r6m:"最近半年",r1y:"最近 1 年",rAll:"全部笔记",
-    aiNote:"示例文案，仅用于演示界面；真实总结由 DeepSeek 基于你的笔记生成。",
+    aiNote:"示例文案，仅用于演示界面；真实结果由智谱 GLM 或 DeepSeek 基于你的笔记生成。",
     shotsH2:"真实界面，一眼看清",shotsP:"以下为 App 实际截图，左右滑动浏览，点任意一张可放大查看。",
     shotsPrevAria:"上一组截图",shotsNextAria:"下一组截图",shotsAria:"App 截图，可横向滚动",
     shot1:"首页",shot1Alt:"首页卡片笔记",
     shot2:"笔记详情",shot2Alt:"笔记详情",
     shot3:"Markdown 编辑",shot3Alt:"Markdown 编辑",
-    shot4:"AI 助手",shot4Alt:"AI 智能仪表盘",
+    shot4:"AI 助手",shot4Alt:"AI 功能入口页",
     shot5:"设置",shot5Alt:"设置：悬浮速记球与生物识别",
-    shot6:"统计",shot6Alt:"数据统计与趋势",
+    shot6:"洞察",shot6Alt:"洞察页与记录趋势",
     shot7:"数据管理",shot7Alt:"导入导出、WebDAV 与 S3 同步",
     privH2:"你的笔记，只属于你",
     privP:"默认全部保存在本地数据库，几乎不申请任何权限。备份与同步，也都走你自己的渠道。",
@@ -565,18 +591,27 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
     syncLi2:"<b>S3 增量同步</b> — 支持 AWS S3、Cloudflare R2、MinIO、阿里云 OSS、腾讯云 COS；只上传新增或修改的笔记与附件",
     syncLi3:"<b>自动备份</b> — 应用正常退出时自动同步（可设每日上限）；云端恢复合并到本地，云端较新才覆盖",
     syncLi4:"<b>云端管理</b> — 查看云端统计，一键清空云端数据",
-    syncLi5:"<b>本地 ZIP 备份</b> — 完整备份含附件，紧凑小巧",
+    syncLi6:"<b>手机与桌面端同步</b> — 同一个 WebDAV / S3 账号让手机与电脑笔记保持一致（薪火计划权益）",syncLi5:"<b>本地 ZIP 备份</b> — 完整备份含附件，紧凑小巧",
     ioH3:"📤 导入、导出与分享",
     ioLi1:"<b>导出</b> — TXT（每条一个文件）、Markdown（合并为一个文件）、HTML（电脑浏览器直接打开）",
     ioLi2:"<b>导入</b> — IdeaMemo / Flomo 的 HTML ZIP、Markdown / TXT、闪念笔记 Markdown ZIP，迁移无锁定",
     ioLi3:"<b>局域网分享</b> — 同一网络下用电脑浏览器看手机笔记",
-    ioLi4:"<b>分享为图片</b> — 任意笔记生成精美分享卡片，照片可保存到本地",
+    ioLi4:"<b>分享为图片</b> — 任意笔记生成精美分享卡片，含高级分享长图，照片可保存到本地",
     ioLi5:"<b>接收系统分享</b> — 其他 App 分享的文字直接导入为新笔记",
     techH3:"🛠️ 技术栈",
     techP:"用 Jetpack Compose 编写，现代 Android 技术栈。想自己编译：Android Studio 打开仓库直接运行，或命令行 <code>./gradlew :app:assembleDebug</code>（JDK 17）。欢迎 Fork 一起改进。",
     techS3:"自研 S3 客户端",
+    devBadge:"🚧 开发中（dev 分支，尚未发布）",devH2:"最新动态 — 2026-12-28",devP:"一天内完成的主要更新，正在真机验收中，与 README 同步，将随下一版发布。",
+    dev1h:"聊天式首页",dev1p:"聊天 / 列表 / AI 三 Tab，微信式气泡与底部输入框；图片与文字一起发送，+ 面板只留相册 / 拍摄 / 语音，无标签笔记可由 AI 自动生成标签。",
+    dev2h:"AI 功能入口页",dev2p:"AI 页改为入口卡片跳转：对话列表、总结本周、提问梳理、AI 洞察、写给过去一年自己的一封信、旧笔记重逢、本月回顾、待办梳理与标签整理。",
+    dev3h:"一封信与 AI 洞察",dev3p:"信封生成动画，生成完开启展开：信纸可滑动并分享长图；洞察深度报告可系统分享文字。",
+    dev4h:"免费 AI 通道",dev4p:"接入智谱 GLM 免费 Key（主通道），保留 DeepSeek 自备 Key；Key 只存本机。",
+    dev5h:"薪火计划",dev5p:"捐赠支持 / 共创人计划（¥29.9，致谢墙留名、协助迁移数据）/ 分享支持，任一方式开启全部权益（AI、高级分享长图、桌面端同步）；未开启灰调，开启后薪火红调。",
+    dev6h:"洞察页",dev6p:"统计页改版：记录画像、三张叙事卡、记录趋势、近 26 周热力图、标签词云、记录构成、时段分布与你的纪录。",
+    dev7h:"全局动效与密度",dev7p:"全 App 36 处动效（支持系统减动效降级）；单一中间密度按 2K 大屏调校，一屏显示更多。",
+    dev8h:"修复与瘦身",dev8p:"同名重复标签自动合并、图片滑动与侧边栏抖动修复、设置文案融合为一行；删无用依赖，APK 预计减小约 1.1–1.6 MB。",
     dlH2:"开始记录你的想法",
-    dlP:"免费、开源、轻量。最新版 v3.4.0，最低支持 Android 8.0（API 26），装上就能写。",
+    dlP:"免费、开源、轻量。最新版 v4.0.0，最低支持 Android 8.0（API 26），装上就能写。",
     dlPlay:"▶ Google Play 下载",dlApk:"GitHub 下载 APK",dlCn:"⬇ 中国大陆直达",dlStar:"★ 给个 Star",
     footBy:'IdeaMemo · 由 <a href="https://github.com/ldlywt" target="_blank" rel="noopener">ldlywt</a> 开发 · GPL v3.0',
     footSource:"源码",footIssues:"反馈问题",footKofi:"请作者喝杯咖啡 ☕",
