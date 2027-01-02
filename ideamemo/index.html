@@ -219,7 +219,7 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
 <nav><div class="wrap nav-in">
   <a class="brand" href="./"><i>✎</i>IdeaMemo</a>
   <div class="nav-links">
-    <a href="#whats-new" data-i18n="navNew">What’s new</a><a href="#features" data-i18n="navFeatures">Features</a><a href="#ai" data-i18n="navAi">AI Assistant</a><a href="#shots" data-i18n="navShots">Screenshots</a><a href="#privacy" data-i18n="navPrivacy">Privacy &amp; Sync</a>
+    <a href="#donors" data-i18n="navNew">Donors</a><a href="#features" data-i18n="navFeatures">Features</a><a href="#ai" data-i18n="navAi">AI Assistant</a><a href="#shots" data-i18n="navShots">Screenshots</a><a href="#privacy" data-i18n="navPrivacy">Privacy &amp; Sync</a>
     <a href="https://github.com/ldlywt/IdeaMemo" target="_blank" rel="noopener">GitHub</a>
     <button type="button" class="lang-btn" id="langBtn" aria-label="Switch to Chinese">中文</button>
     <a class="nav-cta" href="#download" data-i18n="navDownload">Download</a>
@@ -473,14 +473,14 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
   </div>
 </section>
 
-<section id="whats-new">
+<section id="donors">
   <div class="sec-head">
-    <span class="dev-note" data-i18n="devBadge">✨ 4.3.0 released</span>
-    <h2 data-i18n="devH2">What’s new — 2027-01-01</h2>
-    <p data-i18n="devP">4.3.0 is now released, in sync with the README.</p>
+    <span class="dev-note" data-i18n="donorBadge">🔥 Kindling Plan</span>
+    <h2 data-i18n="donorH2">Kindling Plan · Donors</h2>
+    <p data-i18n="donorP">Thank you to everyone who keeps the fire burning.</p>
   </div>
   <div class="dev-grid">
-    <article class="card"><div class="ic">✨</div><h3 data-i18n="dev8h">Smoother, steadier UI</h3><p data-i18n="dev8p">No more flicker or jumping when switching tabs, a new About page, and smaller, consistent buttons across the app.</p></article>
+    <article class="card" style="text-align:center"><img src="../image/donors/xuanzhuan-jiasu-xibao.png?v=1" alt="旋转加速细胞" width="72" height="72" style="border-radius:50%"><h3>旋转加速细胞</h3></article>
   </div>
 </section>
 
@@ -520,7 +520,7 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
 
   /* ---------- i18n: English is the static default; Chinese lives here ---------- */
   var ZH={
-    navNew:"最新动态",navFeatures:"功能",navAi:"AI 助手",navShots:"截图",navPrivacy:"隐私与同步",navDownload:"下载",
+    navNew:"捐赠人",navFeatures:"功能",navAi:"AI 助手",navShots:"截图",navPrivacy:"隐私与同步",navDownload:"下载",
     heroPill:"★ GitHub <b>1.2k stars</b> · 最新版 v4.3.0 · 开源 GPL v3.0",
     heroH1:'任何想法，<br><span class="hl">随手记下。</span>',
     heroLede:"IdeaMemo 是一款<b>隐私优先</b>的轻量级卡片笔记应用，以 <b>#标签</b> 组织灵感。聊天式记录、图文、语音、Markdown 自由记录，还有帮你回看的 AI——数据默认只留在你自己的设备上。",
@@ -594,15 +594,7 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
     techH3:"🛠️ 技术栈",
     techP:"用 Jetpack Compose 编写，现代 Android 技术栈。想自己编译：Android Studio 打开仓库直接运行，或命令行 <code>./gradlew :app:assembleDebug</code>（JDK 17）。欢迎 Fork 一起改进。",
     techS3:"自研 S3 客户端",
-    devBadge:"✨ 4.3.0 已正式发布",devH2:"最新动态 — 2027-01-01",devP:"4.3.0 已正式发布，与 README 同步。",
-    dev1h:"欢迎引导与示例笔记",dev1p:"3 页可滑动引导（整体功能 → 数据 → AI）跟随系统语言，首次进首页三条海边旅行示例笔记（1 / 2 / 3 张图），写第一条时一键清掉。",
-    dev2h:"双流程快速记录",dev2p:"本地模式对所有人开放、不用 Key，一张建议卡选标签；薪火+Key 时 AI 静默打标签直接进卡片，首页可手动切换。输入框文字全宽不再挤。",
-    dev3h:"时间线梳理",dev3p:"AI 把一周/一个月的笔记梳理成主题脉络、转折与未闭环，不再是记流水账。",
-    dev4h:"AI 页问号说明",dev4p:"每个 AI 功能页右上角问号讲清干什么、怎么用、数据去哪；Key 只存本机，本地功能不出设备。",
-    dev5h:"数据同步免费",dev5p:"底部数据同步 tab（导入导出、WebDAV / S3 备份）对所有人开放，只有手机电脑同步是薪火权益。",
-    dev6h:"同步安全加固",dev6p:"UUID 身份双端不互盖、删除同步传播、冲突两份都留、同步失败不推进基线。",
-    dev7h:"正式包 WebDAV 修复",dev7p:"修复坚果云 Transform 报错导致正式包 WebDAV 同步失败，搜索进详情带关键词高亮。",
-    dev8h:"界面更稳",dev8p:"切 tab 不再闪动跳动，关于页改版，全 App 按钮收小统一。",
+    donorBadge:"🔥 薪火计划",donorH2:"薪火计划·捐赠人",donorP:"感谢每一位为 IdeaMemo 添柴的朋友。",
     dlH2:"开始记录你的想法",
     dlP:"免费、开源、轻量。最新版 v4.3.0，最低支持 Android 8.0（API 26），装上就能写。",
     dlPlay:"▶ Google Play 下载",dlApk:"GitHub 下载 APK",dlCn:"⬇ 中国大陆直达",dlStar:"★ 给个 Star",
